@@ -1,0 +1,104 @@
+#pragma once
+
+#include "core/RvcParameters.hpp"
+#include "core/SpscRing.hpp"
+
+#include <array>
+#include <atomic>
+#include <cstdint>
+#include <memory>
+#include <mutex>
+#include <string>
+#include <thread>
+#include <vector>
+
+namespace rvc {
+
+class WorkerClient {
+public:
+    WorkerClient();
+    ~WorkerClient();
+
+    WorkerClient(const WorkerClient&) = delete;
+    WorkerClient& operator=(const WorkerClient&) = delete;
+
+    void setEnabled(bool enabled) noexcept;
+    bool isEnabled() const noexcept { return enabled_.load(std::memory_order_acquire); }
+    void setSampleRate(double sampleRate) noexcept;
+    void setParameter(ParameterId id, float value) noexcept;
+    void setPath(StateId id, const char* value);
+    void setWorkerScriptOverride(const std::wstring& path);
+
+    std::size_t pushInput(const float* samples, std::size_t count) noexcept;
+    std::size_t popOutput(float* samples, std::size_t count) noexcept;
+
+    bool isReady() const noexcept { return ready_.load(std::memory_order_acquire); }
+    int status() const noexcept { return status_.load(std::memory_order_acquire); }
+    float inferMs() const noexcept { return inferMs_.load(std::memory_order_relaxed); }
+    float audioAgeMs() const noexcept { return audioAgeMs_.load(std::memory_order_relaxed); }
+    float droppedBlocks() const noexcept { return static_cast<float>(droppedBlocks_.load(std::memory_order_relaxed)); }
+    uint32_t blockFrames() const noexcept { return blockFrames_.load(std::memory_order_relaxed); }
+    uint32_t latencyFrames() const noexcept { return latencyFrames_.load(std::memory_order_relaxed); }
+    std::string statusText() const;
+    std::string gpuPriorityText() const;
+
+private:
+    struct Paths {
+        std::string model;
+        std::string index;
+        std::string rvcRoot;
+        std::string python;
+    };
+
+    struct Ipc;
+
+    void threadMain();
+    bool launchWorker(const Paths& paths, uint64_t version);
+    void stopWorker();
+    bool processOneBlock();
+    void markDiscontinuity() noexcept;
+    void countDroppedSamples(std::size_t samples) noexcept;
+    void updateGpuPriority(); // Worker thread only; never changes other processes.
+    double maxLatencySeconds() const noexcept;
+    Paths pathsSnapshot() const;
+    std::wstring resolveWorkerScriptPath() const;
+    void setStatus(int status, const std::string& text);
+    uint32_t calculateBlockFrames() const noexcept;
+    std::string writeWorkerConfig(const Paths& paths, std::string& error) const;
+
+    static constexpr std::size_t kRingCapacity = 1u << 18; // 262,144 frames (~5.46 s @ 48 kHz)
+    SpscFloatRing inputRing_ {kRingCapacity, true};
+    SpscFloatRing outputRing_ {kRingCapacity, true};
+    std::atomic<std::size_t> discardOutputBefore_ {0};
+    std::atomic<bool> inputOverflow_ {false};
+    bool resetStream_ = true;
+
+    std::array<std::atomic<float>, kParameterCount> parameters_ {};
+    std::atomic<bool> enabled_ {false};
+    std::atomic<bool> stopRequested_ {false};
+    std::atomic<bool> ready_ {false};
+    std::atomic<int> status_ {kStatusOff};
+    std::atomic<float> inferMs_ {0.0f};
+    std::atomic<float> audioAgeMs_ {0.0f};
+    std::atomic<uint32_t> droppedBlocks_ {0};
+    std::atomic<uint32_t> blockFrames_ {9600};
+    std::atomic<uint32_t> latencyFrames_ {19200};
+    std::atomic<double> sampleRate_ {48000.0};
+    std::atomic<uint64_t> configVersion_ {1};
+    void* wakeEvent_ = nullptr; // HANDLE signaled on state changes or sufficient input frames
+
+    mutable std::mutex pathsMutex_;
+    Paths paths_;
+    std::wstring workerScriptOverride_;
+    mutable std::mutex statusTextMutex_;
+    std::string statusText_ {"Off"};
+    std::string gpuPriorityText_ {"GPU priority: engine off"};
+
+    std::unique_ptr<Ipc> ipc_;
+    std::vector<float> requestBuffer_;
+    std::vector<float> responseBuffer_;
+    std::vector<double> requestTimes_;
+    std::thread thread_;
+};
+
+} // namespace rvc
