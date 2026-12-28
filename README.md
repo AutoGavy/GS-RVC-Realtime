@@ -28,4 +28,4 @@ Output: `build/Release/GSRVCRealtime.exe` + `build/Release/worker/rvc_worker.py`
 
 ## License
 
-MIT
+GPL-3.0 (see [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md))
