@@ -197,6 +197,20 @@ std::string joinPath(const std::string& root, const char* relative)
     return trimTrailingSeparators(root) + "\\" + relative;
 }
 
+void ensureUtf16IniFile(const std::wstring& file)
+{
+    if (wideFileExists(file))
+        return;
+    HANDLE h = CreateFileW(file.c_str(), GENERIC_WRITE, FILE_SHARE_READ, nullptr,
+                           CREATE_NEW, FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (h != INVALID_HANDLE_VALUE) {
+        const unsigned char bom[2] = {0xFF, 0xFE};
+        DWORD written = 0;
+        WriteFile(h, bom, sizeof(bom), &written, nullptr);
+        CloseHandle(h);
+    }
+}
+
 } // namespace
 
 std::wstring utf8ToWide(const std::string& text)
@@ -325,6 +339,7 @@ bool loadSettings(AppSettings& s, const std::wstring& customPath, const bool all
 bool saveSettings(const AppSettings& s, const std::wstring& customPath)
 {
     const std::wstring file = customPath.empty() ? defaultSettingsFilePath(true) : customPath;
+    ensureUtf16IniFile(file);
     bool ok = true;
     ok &= writeIniWide(file, L"Paths", L"RvcRoot", utf8ToWide(s.rvcRoot));
     ok &= writeIniWide(file, L"Paths", L"PythonPath", utf8ToWide(s.pythonPath));

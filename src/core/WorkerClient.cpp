@@ -40,6 +40,45 @@ T readAt(const void* const base, const std::size_t offset)
     return value;
 }
 
+std::string readStatusText(const void* const base)
+{
+    char buffer[kStatusTextBytes] {};
+    std::memcpy(buffer, static_cast<const unsigned char*>(base) + kStatusTextOffset, kStatusTextBytes - 1);
+    buffer[kStatusTextBytes - 1] = '\0';
+    return std::string(buffer);
+}
+
+void pruneOldLogs(const std::wstring& logDirectory)
+{
+    WIN32_FIND_DATAW findData {};
+    HANDLE find = FindFirstFileW((logDirectory + L"\\instance_*").c_str(), &findData);
+    if (find == INVALID_HANDLE_VALUE)
+        return;
+
+    struct Entry {
+        std::wstring path;
+        ULONGLONG writeTime = 0;
+    };
+    std::vector<Entry> entries;
+    do {
+        if ((findData.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) != 0)
+            continue;
+        ULARGE_INTEGER ft {};
+        ft.LowPart = findData.ftLastWriteTime.dwLowDateTime;
+        ft.HighPart = findData.ftLastWriteTime.dwHighDateTime;
+        entries.push_back({logDirectory + L"\\" + findData.cFileName, ft.QuadPart});
+    } while (FindNextFileW(find, &findData));
+    FindClose(find);
+
+    constexpr std::size_t kKeepNewest = 10;
+    if (entries.size() <= kKeepNewest)
+        return;
+    std::sort(entries.begin(), entries.end(),
+              [](const Entry& a, const Entry& b) { return a.writeTime > b.writeTime; });
+    for (std::size_t i = kKeepNewest; i < entries.size(); ++i)
+        DeleteFileW(entries[i].path.c_str());
+}
+
 std::wstring utf8ToWide(const std::string& text)
 {
     if (text.empty())
@@ -330,6 +369,8 @@ std::size_t WorkerClient::popOutput(float* const samples, const std::size_t coun
 {
     if (!isReady())
         return 0;
+    // Silently discard leftovers from previous worker sessions without counting them as drops.
+    outputRing_.discardBefore(silentFlushBefore_.load(std::memory_order_acquire));
     countDroppedSamples(outputRing_.discardBefore(discardOutputBefore_.load(std::memory_order_acquire)));
     const double now = realtimeSeconds();
     countDroppedSamples(outputRing_.discardExpired(now - maxLatencySeconds()));
@@ -441,6 +482,7 @@ std::string WorkerClient::writeWorkerConfig(const Paths& paths, std::string& err
     const std::wstring logDirectory = temporaryLogDirectory(error);
     if (logDirectory.empty())
         return {};
+    pruneOldLogs(logDirectory);
 
     std::wostringstream name;
     name << logDirectory << L"\\instance_" << pid << L"_" << GetTickCount64() << L".json";
@@ -671,8 +713,8 @@ bool WorkerClient::processOneBlock()
 
     const int workerState = readAt<int32_t>(ipc_->view, 8);
     if (workerState < 0) {
-        const char* const text = reinterpret_cast<const char*>(static_cast<unsigned char*>(ipc_->view) + kStatusTextOffset);
-        setStatus(kStatusError, text[0] != '\0' ? text : "Worker error");
+        const std::string text = readStatusText(ipc_->view);
+        setStatus(kStatusError, !text.empty() ? text : "Worker error");
         return false;
     }
 
@@ -738,20 +780,26 @@ void WorkerClient::threadMain()
 
         if (!ready_.load(std::memory_order_acquire)) {
             const int workerState = readAt<int32_t>(ipc_->view, 8);
-            const char* const workerText = reinterpret_cast<const char*>(static_cast<unsigned char*>(ipc_->view) + kStatusTextOffset);
+            const std::string workerText = readStatusText(ipc_->view);
             if (workerState == kStatusReady) {
                 inputRing_.discard(inputRing_.readable());
                 inputOverflow_.store(false, std::memory_order_release);
-                markDiscontinuity();
-                outputRing_.pushZeros(latencyFrames_.load(std::memory_order_relaxed), realtimeSeconds());
-                setStatus(kStatusReady, workerText[0] != '\0' ? workerText : "Ready");
+                resetStream_ = true;
+                // Silently flush any stale samples left in outputRing_ from a previous session
+                // so restarting/switching models never adds bogus drop counts.
+                const std::size_t boundary = outputRing_.writePosition();
+                silentFlushBefore_.store(boundary, std::memory_order_release);
+                discardOutputBefore_.store(boundary, std::memory_order_release);
+                // Timestamp 0.0 marks synthetic startup silence (exempt from latency-budget drops).
+                outputRing_.pushZeros(latencyFrames_.load(std::memory_order_relaxed), 0.0);
+                setStatus(kStatusReady, !workerText.empty() ? workerText : "Ready");
                 ready_.store(true, std::memory_order_release);
             } else if (workerState < 0) {
-                setStatus(kStatusError, workerText[0] != '\0' ? workerText : "Model load failed");
+                setStatus(kStatusError, !workerText.empty() ? workerText : "Model load failed");
                 stopWorker();
                 waitOrSleep(500);
                 continue;
-            } else if (workerText[0] != '\0') {
+            } else if (!workerText.empty()) {
                 setStatus(kStatusLoading, workerText);
             }
             if (WaitForSingleObject(ipc_->process, 0) == WAIT_OBJECT_0) {

@@ -18,11 +18,11 @@ struct Rgba {
 Rgba stateAccent(const TrayVisualState state)
 {
     switch (state) {
-    case TrayVisualState::Loading: return {230, 168, 48, 255};  // Amber
-    case TrayVisualState::Ready:   return {41, 185, 140, 255};  // Emerald
-    case TrayVisualState::Error:   return {215, 62, 68, 255};   // Crimson
+    case TrayVisualState::Loading: return {56, 198, 232, 255};  // Luminous Ice-Cyan
+    case TrayVisualState::Ready:   return {28, 200, 174, 255};  // Sony Studio Cyan-Teal
+    case TrayVisualState::Error:   return {217, 59, 72, 255};   // Refined Crimson
     case TrayVisualState::Off:
-    default:                       return {130, 136, 142, 255}; // Slate gray
+    default:                       return {138, 155, 161, 255}; // Cool Titanium Silver
     }
 }
 
@@ -62,7 +62,7 @@ HICON TrayIcon::createStatusIcon(const TrayVisualState state, const int sizePx)
     BITMAPV5HEADER bi {};
     bi.bV5Size = sizeof(BITMAPV5HEADER);
     bi.bV5Width = sizePx;
-    bi.bV5Height = -sizePx; // top-down
+    bi.bV5Height = -sizePx;
     bi.bV5Planes = 1;
     bi.bV5BitCount = 32;
     bi.bV5Compression = BI_BITFIELDS;
@@ -86,38 +86,45 @@ HICON TrayIcon::createStatusIcon(const TrayVisualState state, const int sizePx)
 
     const float cx = (sizePx - 1) * 0.5f;
     const float cy = (sizePx - 1) * 0.5f;
-    const float radius = sizePx * 0.46f;
-    const float ringOuter = sizePx * 0.34f;
-    const float ringInner = sizePx * 0.22f;
-    const float coreRadius = sizePx * 0.13f;
+    const float half = sizePx * 0.45f;
+    const float corner = sizePx * 0.08f;
+    const float ringOuter = sizePx * 0.30f;
+    const float ringInner = sizePx * 0.21f;
+    const float coreRadius = sizePx * 0.095f;
 
-    const Rgba bg {22, 25, 29, 255};
-    const Rgba border {56, 62, 70, 255};
+    const Rgba border {52, 71, 77, 255};
     const Rgba accent = stateAccent(state);
 
     for (int y = 0; y < sizePx; ++y) {
+        const float t = static_cast<float>(y) / std::max(1, sizePx - 1);
+        const Rgba bg {
+            static_cast<uint8_t>(22.f - 10.f * t),
+            static_cast<uint8_t>(30.f - 14.f * t),
+            static_cast<uint8_t>(33.f - 15.f * t),
+            255
+        };
         for (int x = 0; x < sizePx; ++x) {
-            const float dx = x - cx;
-            const float dy = y - cy;
-            const float d = std::sqrt(dx * dx + dy * dy);
+            const float dx = std::abs(x - cx) - (half - corner);
+            const float dy = std::abs(y - cy) - (half - corner);
+            const float sdf = std::sqrt(std::max(dx, 0.f) * std::max(dx, 0.f)
+                                        + std::max(dy, 0.f) * std::max(dy, 0.f))
+                + std::min(std::max(dx, dy), 0.f) - corner;
 
-            // Outer dark circular badge with soft anti-aliased edge.
-            const float bgCov = std::clamp(radius + 0.6f - d, 0.0f, 1.0f);
+            const float bgCov = std::clamp(0.6f - sdf, 0.0f, 1.0f);
             if (bgCov > 0.0f) {
                 blendPixel(pixels, sizePx, x, y, bg, bgCov);
-                const float borderCov = std::clamp(1.2f - std::abs(d - (radius - 0.8f)), 0.0f, 1.0f);
+                const float borderCov = std::clamp(1.1f - std::abs(sdf + 0.8f), 0.0f, 1.0f);
                 if (borderCov > 0.0f)
-                    blendPixel(pixels, sizePx, x, y, border, borderCov * 0.8f);
+                    blendPixel(pixels, sizePx, x, y, border, borderCov * 0.85f);
             }
 
-            // Inner acoustic ring in status accent color.
+            const float d = std::sqrt((x - cx) * (x - cx) + (y - cy) * (y - cy));
             const float outerCov = std::clamp(ringOuter + 0.6f - d, 0.0f, 1.0f);
             const float innerCut = std::clamp(d - (ringInner - 0.6f), 0.0f, 1.0f);
             const float ringCov = std::min(outerCov, innerCut);
             if (ringCov > 0.0f)
                 blendPixel(pixels, sizePx, x, y, accent, ringCov);
 
-            // Solid center dot when Ready or Loading, hollow when Off.
             if (state != TrayVisualState::Off) {
                 const float coreCov = std::clamp(coreRadius + 0.6f - d, 0.0f, 1.0f);
                 if (coreCov > 0.0f)
@@ -237,10 +244,10 @@ void TrayIcon::showContextMenu(const bool windowVisible, const bool engineOn,
     AppendMenuW(menu, MF_STRING, kMenuOpen,
                 windowVisible ? L"Hide Control Panel" : L"Open Control Panel");
     AppendMenuW(menu, MF_STRING | (engineOn ? MF_CHECKED : 0), kMenuToggleEngine,
-                engineOn ? L"RVC Engine: ON (Click to Turn Off)" : L"RVC Engine: OFF (Click to Turn On)");
+                engineOn ? L"RVC Engine: ACTIVE (Turn Off)" : L"RVC Engine: STANDBY (Turn On)");
     AppendMenuW(menu, MF_SEPARATOR, 0, nullptr);
     AppendMenuW(menu, MF_STRING | (passthroughOn ? MF_CHECKED : 0), kMenuTogglePassthrough,
-                L"Passthrough Dry Voice When Off");
+                L"Dry Passthrough When Off");
     AppendMenuW(menu, MF_STRING | (autoStartOn ? MF_CHECKED : 0), kMenuToggleAutoStart,
                 L"Auto-Start Engine on Launch");
     AppendMenuW(menu, MF_SEPARATOR, 0, nullptr);

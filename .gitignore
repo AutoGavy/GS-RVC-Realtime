@@ -6,3 +6,10 @@ dist/
 .vs/
 __pycache__/
 *.pyc
+*.pth
+*.pt
+*.index
+*.onnx
+*.ckpt
+*.safetensors
+*.bin

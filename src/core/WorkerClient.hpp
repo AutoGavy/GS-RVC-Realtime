@@ -70,6 +70,7 @@ private:
     SpscFloatRing inputRing_ {kRingCapacity, true};
     SpscFloatRing outputRing_ {kRingCapacity, true};
     std::atomic<std::size_t> discardOutputBefore_ {0};
+    std::atomic<std::size_t> silentFlushBefore_ {0};
     std::atomic<bool> inputOverflow_ {false};
     bool resetStream_ = true;
 

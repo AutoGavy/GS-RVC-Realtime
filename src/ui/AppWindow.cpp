@@ -17,23 +17,32 @@ constexpr UINT_PTR kUiTimerId = 1;
 constexpr UINT kVisibleTimerMs = 33;
 constexpr UINT kHiddenTimerMs = 500;
 
-constexpr D2D1_COLOR_F kColBg         = {18.f / 255.f, 20.f / 255.f, 23.f / 255.f, 1.f};
-constexpr D2D1_COLOR_F kColHeader     = {235.f / 255.f, 234.f / 255.f, 228.f / 255.f, 1.f};
-constexpr D2D1_COLOR_F kColHeaderInk  = {23.f / 255.f, 25.f / 255.f, 27.f / 255.f, 1.f};
-constexpr D2D1_COLOR_F kColHeaderMute = {92.f / 255.f, 96.f / 255.f, 98.f / 255.f, 1.f};
-constexpr D2D1_COLOR_F kColPanel      = {31.f / 255.f, 34.f / 255.f, 38.f / 255.f, 1.f};
-constexpr D2D1_COLOR_F kColPanelHover = {41.f / 255.f, 45.f / 255.f, 51.f / 255.f, 1.f};
-constexpr D2D1_COLOR_F kColBorder     = {54.f / 255.f, 59.f / 255.f, 66.f / 255.f, 1.f};
-constexpr D2D1_COLOR_F kColTrack      = {19.f / 255.f, 21.f / 255.f, 24.f / 255.f, 1.f};
-constexpr D2D1_COLOR_F kColText       = {234.f / 255.f, 233.f / 255.f, 227.f / 255.f, 1.f};
-constexpr D2D1_COLOR_F kColMuted      = {150.f / 255.f, 154.f / 255.f, 160.f / 255.f, 1.f};
-constexpr D2D1_COLOR_F kColAccent     = {41.f / 255.f, 158.f / 255.f, 130.f / 255.f, 1.f};
-constexpr D2D1_COLOR_F kColAccentHov  = {52.f / 255.f, 178.f / 255.f, 147.f / 255.f, 1.f};
-constexpr D2D1_COLOR_F kColToggleRed  = {194.f / 255.f, 44.f / 255.f, 50.f / 255.f, 1.f};
-constexpr D2D1_COLOR_F kColToggleRedH = {214.f / 255.f, 56.f / 255.f, 62.f / 255.f, 1.f};
-constexpr D2D1_COLOR_F kColAmber      = {232.f / 255.f, 168.f / 255.f, 52.f / 255.f, 1.f};
-constexpr D2D1_COLOR_F kColGreen      = {48.f / 255.f, 196.f / 255.f, 141.f / 255.f, 1.f};
-constexpr D2D1_COLOR_F kColRedText    = {235.f / 255.f, 88.f / 255.f, 92.f / 255.f, 1.f};
+// PS5-Inspired Minimalist Sony Palette — Cyan-Teal Accent, Calm Atmospheric Charcoal, Crisp Edges
+// No orange/amber, no sci-fi HUD boxes, subtle planar lighting and crisp 2px architectural geometry.
+constexpr D2D1_COLOR_F kColCanvas      = {13.f / 255.f, 18.f / 255.f, 21.f / 255.f, 1.f};
+constexpr D2D1_COLOR_F kColLeftPlane   = {17.f / 255.f, 23.f / 255.f, 27.f / 255.f, 0.92f};
+constexpr D2D1_COLOR_F kColSurface     = {23.f / 255.f, 31.f / 255.f, 36.f / 255.f, 1.f};
+constexpr D2D1_COLOR_F kColHoverFill   = {1.f, 1.f, 1.f, 0.052f};
+constexpr D2D1_COLOR_F kColActiveFill  = {1.f, 1.f, 1.f, 0.085f};
+constexpr D2D1_COLOR_F kColRecessed    = {11.f / 255.f, 15.f / 255.f, 18.f / 255.f, 1.f};
+constexpr D2D1_COLOR_F kColTrack       = {36.f / 255.f, 47.f / 255.f, 53.f / 255.f, 1.f};
+
+constexpr D2D1_COLOR_F kColHairline    = {1.f, 1.f, 1.f, 0.075f};
+constexpr D2D1_COLOR_F kColBorder      = {1.f, 1.f, 1.f, 0.14f};
+constexpr D2D1_COLOR_F kColFocusRing   = {1.f, 1.f, 1.f, 0.58f};
+
+constexpr D2D1_COLOR_F kColInk         = {245.f / 255.f, 248.f / 255.f, 250.f / 255.f, 1.f};
+constexpr D2D1_COLOR_F kColInkDark     = {7.f / 255.f, 26.f / 255.f, 23.f / 255.f, 1.f};
+constexpr D2D1_COLOR_F kColSecondary   = {174.f / 255.f, 188.f / 255.f, 195.f / 255.f, 1.f};
+constexpr D2D1_COLOR_F kColMuted       = {118.f / 255.f, 134.f / 255.f, 142.f / 255.f, 1.f};
+constexpr D2D1_COLOR_F kColDim         = {84.f / 255.f, 99.f / 255.f, 106.f / 255.f, 1.f};
+
+constexpr D2D1_COLOR_F kColTeal        = {31.f / 255.f, 194.f / 255.f, 172.f / 255.f, 1.f};
+constexpr D2D1_COLOR_F kColTealHi      = {78.f / 255.f, 227.f / 255.f, 206.f / 255.f, 1.f};
+constexpr D2D1_COLOR_F kColTealSoft    = {31.f / 255.f, 194.f / 255.f, 172.f / 255.f, 0.14f};
+constexpr D2D1_COLOR_F kColIce         = {56.f / 255.f, 198.f / 255.f, 232.f / 255.f, 1.f};
+constexpr D2D1_COLOR_F kColIceSoft     = {56.f / 255.f, 198.f / 255.f, 232.f / 255.f, 0.15f};
+constexpr D2D1_COLOR_F kColCrimson     = {217.f / 255.f, 65.f / 255.f, 76.f / 255.f, 1.f};
 
 template <typename T>
 void safeRelease(T*& ptr) noexcept
@@ -49,28 +58,19 @@ bool rectContains(const D2D1_RECT_F& r, const float x, const float y) noexcept
     return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
 }
 
-D2D1_ROUNDED_RECT roundedRect(const D2D1_RECT_F& r, const float radius = 5.0f) noexcept
+D2D1_ROUNDED_RECT sharpRect(const D2D1_RECT_F& r, const float radius = 2.0f) noexcept
 {
     return D2D1::RoundedRect(r, radius, radius);
-}
-
-const wchar_t* f0MethodName(const int idx)
-{
-    switch (idx) {
-    case 1: return L"FCPE";
-    case 2: return L"PM";
-    default: return L"RMVPE";
-    }
 }
 
 const wchar_t* statusLabel(const int status)
 {
     switch (status) {
-    case rvc::kStatusStarting: return L"STARTING";
-    case rvc::kStatusLoading:  return L"LOADING MODEL";
-    case rvc::kStatusReady:    return L"READY";
-    case rvc::kStatusError:    return L"ERROR";
-    default:                   return L"ENGINE OFF";
+    case rvc::kStatusStarting: return L"Starting";
+    case rvc::kStatusLoading:  return L"Loading Model";
+    case rvc::kStatusReady:    return L"Active";
+    case rvc::kStatusError:    return L"Error";
+    default:                   return L"Standby";
     }
 }
 
@@ -163,6 +163,7 @@ AppWindow::AppWindow(rvc::WorkerClient& worker, WasapiEngine& audio, AppSettings
     , audio_(audio)
     , settings_(settings)
 {
+    inlineEditBrush_ = CreateSolidBrush(RGB(23, 31, 36));
     buildLayout();
 }
 
@@ -173,16 +174,19 @@ AppWindow::~AppWindow()
         DeleteObject(inlineEditFont_);
         inlineEditFont_ = nullptr;
     }
+    if (inlineEditBrush_) {
+        DeleteObject(inlineEditBrush_);
+        inlineEditBrush_ = nullptr;
+    }
     tray_.destroy();
     discardRenderTarget();
     safeRelease(fontTitle_);
-    safeRelease(fontSub_);
+    safeRelease(fontTitleSub_);
+    safeRelease(fontHeading_);
     safeRelease(fontLabel_);
     safeRelease(fontValue_);
-    safeRelease(fontValueCenter_);
-    safeRelease(fontPath_);
-    safeRelease(fontStatus_);
-    safeRelease(fontPill_);
+    safeRelease(fontBody_);
+    safeRelease(fontCaption_);
     safeRelease(fontButton_);
     safeRelease(dwriteFactory_);
     safeRelease(d2dFactory_);
@@ -196,12 +200,17 @@ bool AppWindow::initDeviceIndependentResources()
                                    reinterpret_cast<IUnknown**>(&dwriteFactory_))))
         return false;
 
-    auto makeFmt = [&](IDWriteTextFormat*& out, const float size, const DWRITE_FONT_WEIGHT weight,
-                       const DWRITE_TEXT_ALIGNMENT align, const bool ellipsis = true) -> bool {
-        if (FAILED(dwriteFactory_->CreateTextFormat(L"Segoe UI", nullptr, weight,
+    auto makeFmt = [&](IDWriteTextFormat*& out, const wchar_t* family, const float size,
+                       const DWRITE_FONT_WEIGHT weight, const DWRITE_TEXT_ALIGNMENT align,
+                       const bool ellipsis = true) -> bool {
+        if (FAILED(dwriteFactory_->CreateTextFormat(family, nullptr, weight,
                                                     DWRITE_FONT_STYLE_NORMAL, DWRITE_FONT_STRETCH_NORMAL,
-                                                    size, L"en-us", &out)))
-            return false;
+                                                    size, L"en-us", &out))) {
+            if (FAILED(dwriteFactory_->CreateTextFormat(L"Segoe UI", nullptr, weight,
+                                                        DWRITE_FONT_STYLE_NORMAL, DWRITE_FONT_STRETCH_NORMAL,
+                                                        size, L"en-us", &out)))
+                return false;
+        }
         out->SetTextAlignment(align);
         out->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
         out->SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP);
@@ -216,16 +225,16 @@ bool AppWindow::initDeviceIndependentResources()
         return true;
     };
 
+    // Native 1.5x PS5-style typography: serene Light headings, crisp Regular labels, high-contrast values
     bool ok = true;
-    ok &= makeFmt(fontTitle_, 24.f, DWRITE_FONT_WEIGHT_SEMI_BOLD, DWRITE_TEXT_ALIGNMENT_LEADING);
-    ok &= makeFmt(fontSub_, 11.f, DWRITE_FONT_WEIGHT_NORMAL, DWRITE_TEXT_ALIGNMENT_LEADING);
-    ok &= makeFmt(fontLabel_, 11.5f, DWRITE_FONT_WEIGHT_SEMI_BOLD, DWRITE_TEXT_ALIGNMENT_LEADING);
-    ok &= makeFmt(fontValue_, 12.5f, DWRITE_FONT_WEIGHT_NORMAL, DWRITE_TEXT_ALIGNMENT_LEADING);
-    ok &= makeFmt(fontValueCenter_, 13.f, DWRITE_FONT_WEIGHT_SEMI_BOLD, DWRITE_TEXT_ALIGNMENT_CENTER);
-    ok &= makeFmt(fontPath_, 12.f, DWRITE_FONT_WEIGHT_NORMAL, DWRITE_TEXT_ALIGNMENT_LEADING);
-    ok &= makeFmt(fontStatus_, 13.f, DWRITE_FONT_WEIGHT_BOLD, DWRITE_TEXT_ALIGNMENT_TRAILING);
-    ok &= makeFmt(fontPill_, 11.f, DWRITE_FONT_WEIGHT_SEMI_BOLD, DWRITE_TEXT_ALIGNMENT_CENTER);
-    ok &= makeFmt(fontButton_, 13.5f, DWRITE_FONT_WEIGHT_BOLD, DWRITE_TEXT_ALIGNMENT_CENTER);
+    ok &= makeFmt(fontTitle_,    L"Segoe UI Variable Display", 25.f, DWRITE_FONT_WEIGHT_SEMI_BOLD, DWRITE_TEXT_ALIGNMENT_LEADING, false);
+    ok &= makeFmt(fontTitleSub_, L"Segoe UI Variable Display", 25.f, DWRITE_FONT_WEIGHT_LIGHT,     DWRITE_TEXT_ALIGNMENT_LEADING, false);
+    ok &= makeFmt(fontHeading_,  L"Segoe UI Variable Display", 20.f, DWRITE_FONT_WEIGHT_LIGHT,     DWRITE_TEXT_ALIGNMENT_LEADING, false);
+    ok &= makeFmt(fontLabel_,    L"Segoe UI Variable Text",    15.5f, DWRITE_FONT_WEIGHT_NORMAL,   DWRITE_TEXT_ALIGNMENT_LEADING);
+    ok &= makeFmt(fontValue_,    L"Segoe UI Variable Display", 17.f, DWRITE_FONT_WEIGHT_SEMI_BOLD, DWRITE_TEXT_ALIGNMENT_TRAILING, false);
+    ok &= makeFmt(fontBody_,     L"Segoe UI Variable Text",    14.5f, DWRITE_FONT_WEIGHT_NORMAL,   DWRITE_TEXT_ALIGNMENT_LEADING);
+    ok &= makeFmt(fontCaption_,  L"Segoe UI Variable Text",    12.5f, DWRITE_FONT_WEIGHT_NORMAL,   DWRITE_TEXT_ALIGNMENT_LEADING);
+    ok &= makeFmt(fontButton_,   L"Segoe UI Variable Text",    16.f, DWRITE_FONT_WEIGHT_SEMI_BOLD, DWRITE_TEXT_ALIGNMENT_CENTER, false);
     return ok;
 }
 
@@ -250,15 +259,46 @@ bool AppWindow::ensureRenderTarget()
             props, D2D1::HwndRenderTargetProperties(hwnd_, size), &renderTarget_))) {
         return false;
     }
-    if (FAILED(renderTarget_->CreateSolidColorBrush(kColText, &brush_))) {
+    renderTarget_->SetTextAntialiasMode(D2D1_TEXT_ANTIALIAS_MODE_CLEARTYPE);
+
+    if (FAILED(renderTarget_->CreateSolidColorBrush(kColInk, &brush_))) {
         discardRenderTarget();
         return false;
+    }
+
+    // Quiet PS5 atmospheric gradient backdrop + soft top-right cyan-slate ambient depth
+    {
+        const D2D1_GRADIENT_STOP stops[2] = {
+            {0.0f, {15.f / 255.f, 21.f / 255.f, 25.f / 255.f, 1.f}},
+            {1.0f, {10.f / 255.f, 14.f / 255.f, 17.f / 255.f, 1.f}}
+        };
+        ID2D1GradientStopCollection* col = nullptr;
+        if (SUCCEEDED(renderTarget_->CreateGradientStopCollection(stops, 2, &col)) && col) {
+            renderTarget_->CreateLinearGradientBrush(
+                D2D1::LinearGradientBrushProperties({0.f, 0.f}, {kLogicalWidth, kLogicalHeight}), col, &bgGrad_);
+            col->Release();
+        }
+    }
+    {
+        const D2D1_GRADIENT_STOP stops[2] = {
+            {0.0f, {31.f / 255.f, 194.f / 255.f, 172.f / 255.f, 0.085f}},
+            {1.0f, {31.f / 255.f, 194.f / 255.f, 172.f / 255.f, 0.0f}}
+        };
+        ID2D1GradientStopCollection* col = nullptr;
+        if (SUCCEEDED(renderTarget_->CreateGradientStopCollection(stops, 2, &col)) && col) {
+            renderTarget_->CreateRadialGradientBrush(
+                D2D1::RadialGradientBrushProperties({kLogicalWidth - 140.f, 80.f}, {0.f, 0.f}, 680.f, 440.f),
+                col, &ambientGlow_);
+            col->Release();
+        }
     }
     return true;
 }
 
 void AppWindow::discardRenderTarget()
 {
+    safeRelease(ambientGlow_);
+    safeRelease(bgGrad_);
     safeRelease(brush_);
     safeRelease(renderTarget_);
 }
@@ -268,61 +308,63 @@ void AppWindow::buildLayout()
     sliders_.clear();
     buttons_.clear();
 
-    const float pad = 22.0f;
-    const float contentRight = kLogicalWidth - pad;
+    // =========================================================================
+    // LEFT PANEL (x = 0 .. 440, inner x = 36 .. 404, w = 368)
+    // =========================================================================
+    const float lx = 36.f;
+    const float rx = kLeftColWidth - 36.f; // 404
 
-    // Audio routing section (y: 72 .. 178)
-    const float audioY = 72.0f;
-    buttons_.push_back({ControlId::InputDevice,    {90.f, audioY + 8.f, 520.f, audioY + 34.f}});
-    inputMeterRect_ = {532.f, audioY + 15.f, 706.f, audioY + 27.f};
-    buttons_.push_back({ControlId::RefreshDevices, {716.f, audioY + 8.f, contentRight - 10.f, audioY + 34.f}});
+    // 1. Master Engine Control
+    buttons_.push_back({ControlId::ToggleEngine, {lx, 104.f, rx, 162.f}});
+    statusLineRect_ = {lx, 170.f, rx, 194.f};
 
-    buttons_.push_back({ControlId::OutputDevice,   {90.f, audioY + 40.f, 520.f, audioY + 66.f}});
-    outputMeterRect_ = {532.f, audioY + 47.f, 706.f, audioY + 59.f};
-    audioStatusRect_ = {716.f, audioY + 40.f, contentRight - 8.f, audioY + 66.f};
+    // 2. Audio Routing
+    buttons_.push_back({ControlId::RefreshDevices, {rx - 78.f, 214.f, rx, 242.f}});
+    buttons_.push_back({ControlId::InputDevice,  {lx, 268.f, rx, 304.f}});
+    inputMeterRect_  = {lx, 310.f, rx, 313.f};
+    buttons_.push_back({ControlId::OutputDevice, {lx, 342.f, rx, 378.f}});
+    outputMeterRect_ = {lx, 384.f, rx, 387.f};
 
-    // Compact behavior pill row inside audio card
-    const float pillY = audioY + 73.f;
-    const float pillH = 25.f;
-    const float pillGap = 10.f;
-    const float pillW = (contentRight - pad - 20.f - pillGap * 3.f) / 4.f;
-    float px = pad + 10.f;
-    buttons_.push_back({ControlId::OffPassthrough,  {px, pillY, px + pillW, pillY + pillH}}); px += pillW + pillGap;
-    buttons_.push_back({ControlId::AutoStartEngine, {px, pillY, px + pillW, pillY + pillH}}); px += pillW + pillGap;
-    buttons_.push_back({ControlId::MinimizeToTray,  {px, pillY, px + pillW, pillY + pillH}}); px += pillW + pillGap;
-    buttons_.push_back({ControlId::StartAtLogin,    {px, pillY, px + pillW, pillY + pillH}});
-
-    // Paths section (y: 186 .. 332)
-    const float pathsTop = 186.f;
-    const float rowH = 27.f;
-    const float rowGap = 5.f;
+    // 3. Model & Paths (full-row clickable list; Index has dedicated Clear button)
     const ControlId browseIds[4] = {
-        ControlId::BrowseRvcRoot, ControlId::BrowsePython,
-        ControlId::BrowseModel, ControlId::BrowseIndex
+        ControlId::BrowseModel, ControlId::BrowseIndex,
+        ControlId::BrowseRvcRoot, ControlId::BrowsePython
     };
+    const float pathTop = 466.f;
+    const float pathH = 48.f;
+    const float pathGap = 4.f;
     for (int i = 0; i < 4; ++i) {
-        const float y = pathsTop + i * (rowH + rowGap);
-        const float rightBox = (i == 3) ? contentRight - 82.f : contentRight - 46.f;
-        pathValueRects_[i] = {94.f, y, rightBox, y + rowH};
-        if (i == 3) {
-            buttons_.push_back({ControlId::ClearIndex, {contentRight - 76.f, y, contentRight - 46.f, y + rowH}});
-            buttons_.push_back({browseIds[i],          {contentRight - 40.f, y, contentRight, y + rowH}});
+        const float y = pathTop + i * (pathH + pathGap);
+        pathRowRects_[i] = {lx, y, rx, y + pathH};
+        if (i == 1) {
+            // Put ClearIndex before BrowseIndex so hitTestControl hits ClearIndex first
+            buttons_.push_back({ControlId::ClearIndex, {rx - 36.f, y + 8.f, rx - 4.f, y + pathH - 8.f}});
+            buttons_.push_back({browseIds[i],          {lx, y, rx - 40.f, y + pathH}});
         } else {
-            buttons_.push_back({browseIds[i],          {contentRight - 40.f, y, contentRight, y + rowH}});
+            buttons_.push_back({browseIds[i],          {lx, y, rx, y + pathH}});
         }
     }
-    pathDetailRect_ = {94.f, pathsTop + 4 * (rowH + rowGap) + 1.f, contentRight, pathsTop + 4 * (rowH + rowGap) + 19.f};
 
-    // 3x3 slider grid (y: 336 .. 498)
-    const float gridTop = 336.f;
-    const float gapX = 12.f;
-    const float gapY = 7.f;
-    const float cellW = (contentRight - pad - gapX * 2.f) / 3.f;
-    const float cellH = 49.f;
+    // 4. Preferences (4 clean PS5 full-width flat toggle rows)
+    const float prefTop = 720.f;
+    const float prefH = 38.f;
+    buttons_.push_back({ControlId::OffPassthrough,  {lx, prefTop + 0.f * prefH, rx, prefTop + 1.f * prefH}});
+    buttons_.push_back({ControlId::AutoStartEngine, {lx, prefTop + 1.f * prefH, rx, prefTop + 2.f * prefH}});
+    buttons_.push_back({ControlId::MinimizeToTray,  {lx, prefTop + 2.f * prefH, rx, prefTop + 3.f * prefH}});
+    buttons_.push_back({ControlId::StartAtLogin,    {lx, prefTop + 3.f * prefH, rx, prefTop + 4.f * prefH}});
+
+    // =========================================================================
+    // RIGHT WORKSPACE (x = 492 .. 1336, w = 844; 2 crisp PS5 columns of 400w)
+    // =========================================================================
+    const float wx0 = kLeftColWidth + 52.f;   // 492
+    const float wx1 = kLogicalWidth - 44.f;   // 1336
+    const float colGap = 44.f;
+    const float colW = (wx1 - wx0 - colGap) * 0.5f; // 400
+    const float colX[2] = {wx0, wx0 + colW + colGap};
 
     auto addSlider = [&](ControlId id, const wchar_t* label, const wchar_t* unit,
                          double minV, double maxV, double step, double defV,
-                         int decimals, bool deferred, const D2D1_RECT_F& card) {
+                         int decimals, bool deferred, bool bipolar, const D2D1_RECT_F& rect) {
         SliderSpec spec {};
         spec.id = id;
         spec.label = label;
@@ -333,55 +375,96 @@ void AppWindow::buildLayout()
         spec.defaultVal = defV;
         spec.decimals = decimals;
         spec.deferredWorkerCommit = deferred;
-        spec.cardRect = card;
-        spec.trackRect = {card.left + 14.f, card.bottom - 16.f, card.right - 14.f, card.bottom - 4.f};
+        spec.bipolar = bipolar;
+        spec.cardRect = rect;
+        spec.trackRect = {rect.left + 14.f, rect.bottom - 24.f, rect.right - 14.f, rect.bottom - 8.f};
         sliders_.push_back(spec);
     };
 
-    struct GridDef {
-        ControlId id;
-        const wchar_t* label;
-        const wchar_t* unit;
-        double minV, maxV, step, defV;
-        int dec;
-        bool deferred;
-    };
-    const GridDef grid[9] = {
-        {ControlId::SliderPitch,     L"PITCH",     L" st", -24.0,  24.0,  1.0,   12.0, 0, false},
-        {ControlId::SliderFormant,   L"FORMANT",   L" st", -12.0,  12.0,  0.01,   0.0, 2, false},
-        {ControlId::SliderIndex,     L"INDEX",     L"",      0.0,   1.0,  0.001,  0.0, 3, false},
-        {ControlId::SliderRmsMix,    L"RMS MIX",   L"",      0.0,   1.0,  0.001,  0.0, 3, false},
-        {ControlId::SliderGate,      L"GATE",      L" dB", -60.0,   0.0,  0.1,  -60.0, 1, false},
-        {ControlId::SliderMix,       L"MIX",       L" %",    0.0, 100.0,  0.1,  100.0, 1, false},
-        {ControlId::SliderBlock,     L"BLOCK",     L" ms",  20.0, 1000.0, 1.0,  200.0, 0, true},
-        {ControlId::SliderCrossfade, L"CROSSFADE", L" ms",  10.0,  100.0, 1.0,   90.0, 0, true},
-        {ControlId::SliderContext,   L"CONTEXT",   L" ms", 500.0, 3000.0, 10.0, 2500.0, 0, true},
-    };
-    for (int i = 0; i < 9; ++i) {
-        const int col = i % 3;
-        const int row = i / 3;
-        const float x = pad + col * (cellW + gapX);
-        const float y = gridTop + row * (cellH + gapY);
-        addSlider(grid[i].id, grid[i].label, grid[i].unit, grid[i].minV, grid[i].maxV,
-                  grid[i].step, grid[i].defV, grid[i].dec, grid[i].deferred, {x, y, x + cellW, y + cellH});
-    }
+    // Section 1: Voice (4 rows x 2 cols, y = 148 .. 474)
+    const float vTop = 148.f;
+    const float rowH = 74.f;
+    const float rowGap = 10.f;
 
-    // Overload & GPU priority row (y: 506 .. 586)
-    const float ovTop = 506.f;
-    addSlider(ControlId::SliderMaxLatency, L"MAX ACCEPTABLE LATENCY", L" ms",
-              rvc::kMinMaxLatencyMs, rvc::kMaxMaxLatencyMs, 10.0, rvc::kDefaultMaxLatencyMs, 0, false,
-              {pad, ovTop, contentRight - 188.f, ovTop + 48.f});
-    buttons_.push_back({ControlId::ToggleGpuPriority, {contentRight - 176.f, ovTop, contentRight, ovTop + 48.f}});
-    gpuStatusRect_   = {pad, ovTop + 51.f, contentRight, ovTop + 67.f};
-    latencyHintRect_ = {pad, ovTop + 67.f, contentRight, ovTop + 83.f};
+    addSlider(ControlId::SliderPitch,      L"Pitch",       L" st", -24.0,  24.0,  1.0,   12.0, 0, false, true,
+              {colX[0], vTop + 0 * (rowH + rowGap), colX[0] + colW, vTop + 0 * (rowH + rowGap) + rowH});
+    addSlider(ControlId::SliderFormant,    L"Formant",     L" st", -12.0,  12.0,  0.01,   0.0, 2, false, true,
+              {colX[1], vTop + 0 * (rowH + rowGap), colX[1] + colW, vTop + 0 * (rowH + rowGap) + rowH});
 
-    // Bottom bar (y: 594 .. 638)
-    const float botTop = 594.f;
-    const float botH = 44.f;
-    buttons_.push_back({ControlId::F0Method, {94.f, botTop, 222.f, botTop + botH}});
-    addSlider(ControlId::SliderOutputGain, L"OUTPUT", L" dB", -18.0, 12.0, 0.1, 12.0, 1, false,
-              {236.f, botTop, contentRight - 188.f, botTop + botH});
-    buttons_.push_back({ControlId::ToggleEngine, {contentRight - 176.f, botTop, contentRight, botTop + botH}});
+    addSlider(ControlId::SliderIndex,      L"Index Rate",  L"",      0.0,   1.0,  0.001,  0.0, 3, false, false,
+              {colX[0], vTop + 1 * (rowH + rowGap), colX[0] + colW, vTop + 1 * (rowH + rowGap) + rowH});
+    addSlider(ControlId::SliderRmsMix,     L"RMS Mix",     L"",      0.0,   1.0,  0.001,  0.0, 3, false, false,
+              {colX[1], vTop + 1 * (rowH + rowGap), colX[1] + colW, vTop + 1 * (rowH + rowGap) + rowH});
+
+    addSlider(ControlId::SliderGate,       L"Noise Gate",  L" dB", -60.0,   0.0,  0.1,  -60.0, 1, false, false,
+              {colX[0], vTop + 2 * (rowH + rowGap), colX[0] + colW, vTop + 2 * (rowH + rowGap) + rowH});
+    addSlider(ControlId::SliderMix,        L"Dry / Wet",   L" %",    0.0, 100.0,  0.1,  100.0, 1, false, false,
+              {colX[1], vTop + 2 * (rowH + rowGap), colX[1] + colW, vTop + 2 * (rowH + rowGap) + rowH});
+
+    addSlider(ControlId::SliderOutputGain, L"Output Gain", L" dB", -18.0,  12.0,  0.1,   12.0, 1, false, true,
+              {colX[0], vTop + 3 * (rowH + rowGap), colX[0] + colW, vTop + 3 * (rowH + rowGap) + rowH});
+
+    // F0 Method clean PS5 flat selector in Row 3 Right
+    const float f0Top = vTop + 3 * (rowH + rowGap);
+    f0GroupRect_ = {colX[1], f0Top, colX[1] + colW, f0Top + rowH};
+    const float segY = f0Top + 34.f;
+    const float segH = 32.f;
+    const float segW = (colW - 28.f) / 3.f;
+    buttons_.push_back({ControlId::F0Rmvpe, {colX[1] + 14.f,            segY, colX[1] + 14.f + segW,     segY + segH}});
+    buttons_.push_back({ControlId::F0Fcpe,  {colX[1] + 14.f + segW,     segY, colX[1] + 14.f + segW * 2, segY + segH}});
+    buttons_.push_back({ControlId::F0Pm,    {colX[1] + 14.f + segW * 2, segY, colX[1] + colW - 14.f,     segY + segH}});
+
+    // Section 2: Engine & Latency (y = 568 .. 806)
+    const float eTop = 568.f;
+    addSlider(ControlId::SliderBlock,      L"Block Size",     L" ms",  20.0, 1000.0,  1.0,  200.0, 0, true, false,
+              {colX[0], eTop + 0 * (rowH + rowGap), colX[0] + colW, eTop + 0 * (rowH + rowGap) + rowH});
+    addSlider(ControlId::SliderCrossfade,  L"Crossfade",      L" ms",  10.0,  100.0,  1.0,   90.0, 0, true, false,
+              {colX[1], eTop + 0 * (rowH + rowGap), colX[1] + colW, eTop + 0 * (rowH + rowGap) + rowH});
+
+    addSlider(ControlId::SliderContext,    L"Context Window", L" ms", 500.0, 3000.0, 10.0, 2500.0, 0, true, false,
+              {colX[0], eTop + 1 * (rowH + rowGap), colX[0] + colW, eTop + 1 * (rowH + rowGap) + rowH});
+    addSlider(ControlId::SliderMaxLatency, L"Latency Budget", L" ms",
+              rvc::kMinMaxLatencyMs, rvc::kMaxMaxLatencyMs, 10.0, rvc::kDefaultMaxLatencyMs, 0, false, false,
+              {colX[1], eTop + 1 * (rowH + rowGap), colX[1] + colW, eTop + 1 * (rowH + rowGap) + rowH});
+
+    // GPU Priority clean PS5 full-width toggle row
+    gpuRowRect_ = {wx0, eTop + 2 * (rowH + rowGap) + 8.f, wx1, eTop + 2 * (rowH + rowGap) + 70.f};
+    buttons_.push_back({ControlId::ToggleGpuPriority, gpuRowRect_});
+}
+
+void AppWindow::computeCenteredWindowRect(const UINT dpi, const DWORD style, RECT& outRect) const
+{
+    POINT cursorPt {};
+    GetCursorPos(&cursorPt);
+    HMONITOR mon = MonitorFromPoint(cursorPt, MONITOR_DEFAULTTOPRIMARY);
+    MONITORINFO mi {sizeof(MONITORINFO)};
+    RECT work {0, 0, 1920, 1040};
+    if (mon && GetMonitorInfoW(mon, &mi))
+        work = mi.rcWork;
+
+    const float scale = static_cast<float>(dpi) / 96.0f;
+    const float desiredClientW = kLogicalWidth * scale;
+    const float desiredClientH = kLogicalHeight * scale;
+
+    RECT frameProbe {0, 0, 100, 100};
+    AdjustWindowRectExForDpi(&frameProbe, style, FALSE, 0, dpi);
+    const int chromeW = (frameProbe.right - frameProbe.left) - 100;
+    const int chromeH = (frameProbe.bottom - frameProbe.top) - 100;
+
+    const int workW = std::max(400, static_cast<int>(work.right - work.left));
+    const int workH = std::max(300, static_cast<int>(work.bottom - work.top));
+    const float maxClientW = std::max(320.0f, static_cast<float>(workW - chromeW) * 0.94f);
+    const float maxClientH = std::max(240.0f, static_cast<float>(workH - chromeH) * 0.94f);
+    const float fit = std::min(1.0f, std::min(maxClientW / desiredClientW, maxClientH / desiredClientH));
+
+    const int clientW = static_cast<int>(std::round(desiredClientW * fit));
+    const int clientH = static_cast<int>(std::round(desiredClientH * fit));
+    const int winW = clientW + chromeW;
+    const int winH = clientH + chromeH;
+
+    const int posX = work.left + (workW - winW) / 2;
+    const int posY = work.top + (workH - winH) / 2;
+    outRect = {posX, posY, posX + winW, posY + winH};
 }
 
 bool AppWindow::create(HINSTANCE instance, const bool startMinimized,
@@ -405,47 +488,37 @@ bool AppWindow::create(HINSTANCE instance, const bool startMinimized,
     if (!RegisterClassExW(&wc) && GetLastError() != ERROR_CLASS_ALREADY_EXISTS)
         return false;
 
-    // Initial DPI from primary monitor (updated immediately once HWND exists).
     HDC screenDc = GetDC(nullptr);
     dpi_ = screenDc ? static_cast<UINT>(GetDeviceCaps(screenDc, LOGPIXELSX)) : 96;
     if (screenDc) ReleaseDC(nullptr, screenDc);
 
     const DWORD style = WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX;
-    RECT rc {0, 0, static_cast<LONG>(std::round(dipToPx(kLogicalWidth))),
-             static_cast<LONG>(std::round(dipToPx(kLogicalHeight)))};
-    AdjustWindowRectExForDpi(&rc, style, FALSE, 0, dpi_);
-    const int winW = rc.right - rc.left;
-    const int winH = rc.bottom - rc.top;
-
-    int posX = CW_USEDEFAULT;
-    int posY = CW_USEDEFAULT;
-    if (settings_.windowX != kUnsetWindowPos && settings_.windowY != kUnsetWindowPos) {
-        POINT pt {settings_.windowX + winW / 2, settings_.windowY + winH / 2};
-        HMONITOR mon = MonitorFromPoint(pt, MONITOR_DEFAULTTONULL);
-        if (mon != nullptr) {
-            posX = settings_.windowX;
-            posY = settings_.windowY;
-        }
-    }
+    RECT winRect {};
+    computeCenteredWindowRect(dpi_, style, winRect);
 
     hwnd_ = CreateWindowExW(0, kWindowClassName, L"GS RVC Realtime", style,
-                            posX, posY, winW, winH, nullptr, nullptr, instance_, this);
+                            winRect.left, winRect.top,
+                            winRect.right - winRect.left, winRect.bottom - winRect.top,
+                            nullptr, nullptr, instance_, this);
     if (!hwnd_)
         return false;
 
-    // Dark Windows 11 title bar.
+    // Seamless PS5 matte slate Windows 11 titlebar + crisp hairline border
     const BOOL darkMode = TRUE;
     DwmSetWindowAttribute(hwnd_, 20 /* DWMWA_USE_IMMERSIVE_DARK_MODE */, &darkMode, sizeof(darkMode));
+    const COLORREF captionColor = RGB(15, 21, 25);
+    DwmSetWindowAttribute(hwnd_, 35 /* DWMWA_CAPTION_COLOR */, &captionColor, sizeof(captionColor));
+    const COLORREF borderColor = RGB(42, 54, 60);
+    DwmSetWindowAttribute(hwnd_, 34 /* DWMWA_BORDER_COLOR */, &borderColor, sizeof(borderColor));
 
-    // Re-query exact monitor DPI in case saved position is on a secondary monitor.
+    // Re-center accurately if the target monitor's DPI differs from system DPI
     const UINT actualDpi = GetDpiForWindow(hwnd_);
     if (actualDpi != dpi_ && actualDpi > 0) {
         dpi_ = actualDpi;
-        RECT adj {0, 0, static_cast<LONG>(std::round(dipToPx(kLogicalWidth))),
-                  static_cast<LONG>(std::round(dipToPx(kLogicalHeight)))};
-        AdjustWindowRectExForDpi(&adj, style, FALSE, 0, dpi_);
-        SetWindowPos(hwnd_, nullptr, 0, 0, adj.right - adj.left, adj.bottom - adj.top,
-                     SWP_NOMOVE | SWP_NOZORDER | SWP_NOACTIVATE);
+        computeCenteredWindowRect(dpi_, style, winRect);
+        SetWindowPos(hwnd_, nullptr, winRect.left, winRect.top,
+                     winRect.right - winRect.left, winRect.bottom - winRect.top,
+                     SWP_NOZORDER | SWP_NOACTIVATE);
     }
 
     tray_.create(hwnd_);
@@ -488,7 +561,6 @@ void AppWindow::hideToTray()
     if (!hwnd_)
         return;
     closeInlineEdit(false);
-    captureWindowPosition();
     flushSettings(true);
     ShowWindow(hwnd_, SW_HIDE);
     updateTimerCadence();
@@ -498,7 +570,6 @@ void AppWindow::requestExit()
 {
     exiting_ = true;
     closeInlineEdit(false);
-    captureWindowPosition();
     flushSettings(true);
     if (hwnd_)
         DestroyWindow(hwnd_);
@@ -530,6 +601,9 @@ LRESULT CALLBACK AppWindow::inlineEditProc(HWND hwnd, UINT msg, WPARAM wParam, L
             if (self) self->closeInlineEdit(false);
             return 0;
         }
+    } else if (msg == WM_CHAR) {
+        if (wParam == VK_RETURN || wParam == VK_ESCAPE)
+            return 0;
     } else if (msg == WM_KILLFOCUS) {
         if (self) self->closeInlineEdit(true);
         return 0;
@@ -556,6 +630,14 @@ LRESULT AppWindow::wndProc(UINT msg, WPARAM wParam, LPARAM lParam)
     }
     case WM_ERASEBKGND:
         return 1;
+    case WM_CTLCOLOREDIT:
+        if (reinterpret_cast<HWND>(lParam) == inlineEdit_ && inlineEditBrush_) {
+            HDC hdc = reinterpret_cast<HDC>(wParam);
+            SetTextColor(hdc, RGB(245, 248, 250));
+            SetBkColor(hdc, RGB(23, 31, 36));
+            return reinterpret_cast<LRESULT>(inlineEditBrush_);
+        }
+        break;
     case WM_SIZE:
         if (wParam == SIZE_MINIMIZED && settings_.minimizeToTray) {
             hideToTray();
@@ -626,9 +708,6 @@ LRESULT AppWindow::wndProc(UINT msg, WPARAM wParam, LPARAM lParam)
         return 0;
     case TrayIcon::kTrayCallbackMsg: {
         const UINT event = LOWORD(lParam);
-        // Under NOTIFYICON_VERSION_4, a single left-click sends BOTH WM_LBUTTONUP
-        // and NIN_SELECT, and a right-click sends BOTH WM_RBUTTONUP and WM_CONTEXTMENU.
-        // Handle only the canonical v4 events to prevent double-triggering.
         if (event == NIN_SELECT || event == NIN_KEYSELECT) {
             if (IsWindowVisible(hwnd_) && !IsIconic(hwnd_) && GetForegroundWindow() == hwnd_)
                 hideToTray();
@@ -646,12 +725,19 @@ LRESULT AppWindow::wndProc(UINT msg, WPARAM wParam, LPARAM lParam)
     case WM_CLOSE:
         requestExit();
         return 0;
+    case WM_ENDSESSION:
+        if (wParam != FALSE) {
+            closeInlineEdit(false);
+            flushSettings(true);
+            audio_.stop();
+            worker_.setEnabled(false);
+        }
+        return 0;
     case WM_DESTROY:
         if (timerId_) {
             KillTimer(hwnd_, timerId_);
             timerId_ = 0;
         }
-        captureWindowPosition();
         flushSettings(true);
         tray_.destroy();
         PostQuitMessage(0);
@@ -659,6 +745,7 @@ LRESULT AppWindow::wndProc(UINT msg, WPARAM wParam, LPARAM lParam)
     default:
         return DefWindowProcW(hwnd_, msg, wParam, lParam);
     }
+    return DefWindowProcW(hwnd_, msg, wParam, lParam);
 }
 
 void AppWindow::updateTimerCadence()
@@ -677,25 +764,38 @@ void AppWindow::updateTimerCadence()
 void AppWindow::onTimer()
 {
     const auto now = std::chrono::steady_clock::now();
-    if (deferredWorkerDirty_ && draggingSlider_ == ControlId::None && now >= deferredWorkerDue_) {
+    if (deferredWorkerDirty_ && draggingSlider_ == ControlId::None && now >= deferredWorkerDue_)
         commitDeferredWorkerParams();
-    }
     flushSettings(false);
 
-    if (audio_.consumeDeviceListChanged())
+    bool devicesRefreshed = false;
+    if (audio_.consumeDeviceListChanged()) {
         refreshDevices();
+        devicesRefreshed = true;
+    }
 
-    const float prevInMeter = smoothInMeter_;
-    const float prevOutMeter = smoothOutMeter_;
+    const float prevIn = smoothInMeter_;
+    const float prevOut = smoothOutMeter_;
+    const float prevHoldIn = peakHoldIn_;
+    const float prevHoldOut = peakHoldOut_;
     lastAudioTelemetry_ = audio_.telemetry();
 
-    // Smooth peak meter decay for natural visual response.
-    const float inTarget = linearPeakToMeter(lastAudioTelemetry_.inputPeak);
-    const float outTarget = linearPeakToMeter(lastAudioTelemetry_.outputPeak);
-    smoothInMeter_ = inTarget > smoothInMeter_ ? inTarget : smoothInMeter_ * 0.84f;
-    smoothOutMeter_ = outTarget > smoothOutMeter_ ? outTarget : smoothOutMeter_ * 0.84f;
-    if (smoothInMeter_ < 0.004f) smoothInMeter_ = 0.0f;
-    if (smoothOutMeter_ < 0.004f) smoothOutMeter_ = 0.0f;
+    auto updateMeter = [](float raw, float& smooth, float& hold, int& holdFrames) {
+        const float target = linearPeakToMeter(raw);
+        smooth = target > smooth ? target : smooth * 0.82f;
+        if (smooth < 0.004f) smooth = 0.0f;
+        if (target >= hold) {
+            hold = target;
+            holdFrames = 22;
+        } else if (holdFrames > 0) {
+            --holdFrames;
+        } else {
+            hold *= 0.90f;
+            if (hold < 0.004f) hold = 0.0f;
+        }
+    };
+    updateMeter(lastAudioTelemetry_.inputPeak, smoothInMeter_, peakHoldIn_, peakHoldInFrames_);
+    updateMeter(lastAudioTelemetry_.outputPeak, smoothOutMeter_, peakHoldOut_, peakHoldOutFrames_);
 
     const int wStatus = worker_.status();
     const int inferInt = static_cast<int>(std::round(worker_.inferMs()));
@@ -707,7 +807,7 @@ void AppWindow::onTimer()
         tip += L"Config Error";
     } else if (wStatus == rvc::kStatusReady) {
         wchar_t extra[96] {};
-        swprintf_s(extra, L"Ready (%d ms infer / %d ms age)", inferInt, ageInt);
+        swprintf_s(extra, L"Active (%d ms infer / %d ms age)", inferInt, ageInt);
         tip += extra;
     } else {
         tip += statusLabel(wStatus);
@@ -718,8 +818,11 @@ void AppWindow::onTimer()
         const std::string wText = worker_.statusText();
         const std::string gText = worker_.gpuPriorityText();
         const bool visualDirty =
-            std::abs(smoothInMeter_ - prevInMeter) > 0.002f
-            || std::abs(smoothOutMeter_ - prevOutMeter) > 0.002f
+            devicesRefreshed
+            || std::abs(smoothInMeter_ - prevIn) > 0.002f
+            || std::abs(smoothOutMeter_ - prevOut) > 0.002f
+            || std::abs(peakHoldIn_ - prevHoldIn) > 0.002f
+            || std::abs(peakHoldOut_ - prevHoldOut) > 0.002f
             || wStatus != lastRenderedWorkerStatus_
             || inferInt != lastRenderedInferMs_
             || ageInt != lastRenderedAgeMs_
@@ -727,7 +830,9 @@ void AppWindow::onTimer()
             || wText != lastRenderedWorkerText_
             || gText != lastRenderedGpuText_
             || lastAudioTelemetry_.active != lastRenderedAudioActive_
-            || lastAudioTelemetry_.statusText != lastRenderedAudioText_;
+            || lastAudioTelemetry_.loopbackWarning != lastRenderedLoopback_
+            || lastAudioTelemetry_.statusText != lastRenderedAudioText_
+            || settingsSaveFailed_ != lastRenderedSaveFailed_;
         if (visualDirty) {
             lastRenderedWorkerStatus_ = wStatus;
             lastRenderedInferMs_ = inferInt;
@@ -736,10 +841,92 @@ void AppWindow::onTimer()
             lastRenderedWorkerText_ = wText;
             lastRenderedGpuText_ = gText;
             lastRenderedAudioActive_ = lastAudioTelemetry_.active;
+            lastRenderedLoopback_ = lastAudioTelemetry_.loopbackWarning;
             lastRenderedAudioText_ = lastAudioTelemetry_.statusText;
+            lastRenderedSaveFailed_ = settingsSaveFailed_;
             InvalidateRect(hwnd_, nullptr, FALSE);
         }
     }
+}
+
+float AppWindow::measureTextWidth(const std::wstring& text, IDWriteTextFormat* fmt) const
+{
+    if (text.empty() || !dwriteFactory_ || !fmt)
+        return 0.0f;
+    IDWriteTextLayout* layout = nullptr;
+    if (FAILED(dwriteFactory_->CreateTextLayout(text.c_str(), static_cast<UINT32>(text.size()),
+                                                fmt, 2000.f, 100.f, &layout)) || !layout)
+        return 0.0f;
+    layout->SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP);
+    DWRITE_TEXT_METRICS m {};
+    const float w = SUCCEEDED(layout->GetMetrics(&m)) ? m.widthIncludingTrailingWhitespace : 0.0f;
+    layout->Release();
+    return w;
+}
+
+void AppWindow::drawSharpToggle(const float rightX, const float midY, const bool on, const bool hovered)
+{
+    // Crisp architectural PS5 rectangular switch (2px track, 1px square knob)
+    constexpr float trackW = 38.f;
+    constexpr float trackH = 20.f;
+    const D2D1_RECT_F track {rightX - trackW, midY - trackH * 0.5f, rightX, midY + trackH * 0.5f};
+
+    brush_->SetColor(on ? kColTeal : kColRecessed);
+    renderTarget_->FillRoundedRectangle(sharpRect(track, 2.f), brush_);
+
+    brush_->SetColor(on ? kColTeal : (hovered ? kColFocusRing : kColBorder));
+    renderTarget_->DrawRoundedRectangle(sharpRect(track, 2.f), brush_, 1.0f);
+
+    constexpr float knob = 12.f;
+    const float knobX = on ? (track.right - knob - 4.f) : (track.left + 4.f);
+    const D2D1_RECT_F knobRect {knobX, midY - knob * 0.5f, knobX + knob, midY + knob * 0.5f};
+    brush_->SetColor(on ? kColInk : (hovered ? kColSecondary : kColMuted));
+    renderTarget_->FillRoundedRectangle(sharpRect(knobRect, 1.f), brush_);
+}
+
+void AppWindow::drawFlatMeter(const D2D1_RECT_F& rect, const float level, const float peakHold)
+{
+    // Calm Sony/PS5 razor-thin continuous flat level bar + subtle peak marker
+    brush_->SetColor(kColTrack);
+    renderTarget_->FillRectangle(rect, brush_);
+
+    const float totalW = rect.right - rect.left;
+    const float fillW = totalW * std::clamp(level, 0.0f, 1.0f);
+    if (fillW > 0.5f) {
+        const D2D1_COLOR_F col = (level > 0.88f) ? kColCrimson : kColTeal;
+        brush_->SetColor(col);
+        renderTarget_->FillRectangle({rect.left, rect.top, rect.left + fillW, rect.bottom}, brush_);
+    }
+
+    if (peakHold > 0.02f) {
+        const float px = rect.left + totalW * std::clamp(peakHold, 0.0f, 1.0f);
+        brush_->SetColor(peakHold > 0.88f ? kColCrimson : kColTealHi);
+        renderTarget_->FillRectangle({px - 1.5f, rect.top, px + 0.5f, rect.bottom}, brush_);
+    }
+}
+
+void AppWindow::drawPowerGlyph(const float cx, const float cy, const float radius, const D2D1_COLOR_F color)
+{
+    ID2D1PathGeometry* arc = nullptr;
+    if (SUCCEEDED(d2dFactory_->CreatePathGeometry(&arc)) && arc) {
+        ID2D1GeometrySink* sink = nullptr;
+        if (SUCCEEDED(arc->Open(&sink)) && sink) {
+            constexpr float kAngle = 0.72f;
+            const D2D1_POINT_2F start {cx + radius * std::sin(kAngle), cy - radius * std::cos(kAngle)};
+            const D2D1_POINT_2F end   {cx - radius * std::sin(kAngle), cy - radius * std::cos(kAngle)};
+            sink->BeginFigure(start, D2D1_FIGURE_BEGIN_HOLLOW);
+            sink->AddArc(D2D1::ArcSegment(end, D2D1::SizeF(radius, radius), 0.0f,
+                                          D2D1_SWEEP_DIRECTION_CLOCKWISE, D2D1_ARC_SIZE_LARGE));
+            sink->EndFigure(D2D1_FIGURE_END_OPEN);
+            sink->Close();
+            sink->Release();
+        }
+        brush_->SetColor(color);
+        renderTarget_->DrawGeometry(arc, brush_, 2.0f);
+        arc->Release();
+    }
+    brush_->SetColor(color);
+    renderTarget_->DrawLine({cx, cy - radius - 1.6f}, {cx, cy - 0.2f}, brush_, 2.0f);
 }
 
 void AppWindow::render()
@@ -754,14 +941,11 @@ void AppWindow::render()
 
     renderTarget_->BeginDraw();
     renderTarget_->SetTransform(D2D1::Matrix3x2F::Scale(uiScale_, uiScale_));
-    renderTarget_->Clear(kColBg);
 
-    drawHeader();
-    drawAudioCard();
-    drawPathsSection();
-    drawSliders();
-    drawOverloadSection();
-    drawBottomBar();
+    drawBackdrop();
+    drawTopBar();
+    drawLeftColumn();
+    drawRightWorkspace();
 
     renderTarget_->SetTransform(D2D1::Matrix3x2F::Identity());
     const HRESULT hr = renderTarget_->EndDraw();
@@ -769,360 +953,529 @@ void AppWindow::render()
         discardRenderTarget();
 }
 
-void AppWindow::drawHeader()
+void AppWindow::drawBackdrop()
 {
-    const D2D1_RECT_F hdr {0.f, 0.f, kLogicalWidth, 62.f};
-    brush_->SetColor(kColHeader);
-    renderTarget_->FillRectangle(hdr, brush_);
+    const D2D1_RECT_F full {0.f, 0.f, kLogicalWidth, kLogicalHeight};
+    if (bgGrad_)
+        renderTarget_->FillRectangle(full, bgGrad_);
+    else
+        renderTarget_->Clear(kColCanvas);
 
-    brush_->SetColor(kColHeaderInk);
-    renderTarget_->DrawTextW(L"GS RVC REALTIME", 15, fontTitle_, {22.f, 4.f, 420.f, 38.f}, brush_);
-
-    brush_->SetColor(kColHeaderMute);
-    const std::wstring sub = L"STANDALONE VOICE CONVERSION  /  WASAPI + CUDA BRIDGE";
-    renderTarget_->DrawTextW(sub.c_str(), static_cast<UINT32>(sub.size()), fontSub_,
-                             {24.f, 36.f, 460.f, 56.f}, brush_);
-
-    const int st = worker_.status();
-    const wchar_t* stText = validationMessage_.empty() ? statusLabel(st) : L"CONFIG ERROR";
-    D2D1_COLOR_F dotCol = kColHeaderMute;
-    if (!validationMessage_.empty() || st == rvc::kStatusError) dotCol = kColToggleRed;
-    else if (st == rvc::kStatusReady) dotCol = kColAccent;
-    else if (st == rvc::kStatusLoading || st == rvc::kStatusStarting) dotCol = kColAmber;
-
-    brush_->SetColor(dotCol);
-    renderTarget_->FillEllipse(D2D1::Ellipse({kLogicalWidth - 22.f - 5.f, 21.f}, 5.f, 5.f), brush_);
-
-    brush_->SetColor(st == rvc::kStatusReady ? kColAccent
-                     : (!validationMessage_.empty() || st == rvc::kStatusError ? kColToggleRed : kColHeaderInk));
-    renderTarget_->DrawTextW(stText, static_cast<UINT32>(wcslen(stText)), fontStatus_,
-                             {460.f, 9.f, kLogicalWidth - 38.f, 33.f}, brush_);
-
-    wchar_t perf[96] {};
-    swprintf_s(perf, L"%.0f infer / %.0f age ms / %.0f drop",
-               worker_.inferMs(), worker_.audioAgeMs(), worker_.droppedBlocks());
-    brush_->SetColor(kColHeaderMute);
-    fontSub_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_TRAILING);
-    renderTarget_->DrawTextW(perf, static_cast<UINT32>(wcslen(perf)), fontSub_,
-                             {480.f, 34.f, kLogicalWidth - 22.f, 56.f}, brush_);
-    fontSub_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+    if (ambientGlow_)
+        renderTarget_->FillRectangle(full, ambientGlow_);
 }
 
-void AppWindow::drawLevelMeter(const D2D1_RECT_F& rect, const float level)
+void AppWindow::drawTopBar()
 {
-    brush_->SetColor(kColTrack);
-    renderTarget_->FillRoundedRectangle(roundedRect(rect, 3.f), brush_);
+    // Subtle translucent header plane + whisper-thin hairline divider
+    brush_->SetColor(kColHairline);
+    renderTarget_->DrawLine({0.f, kTopBarHeight - 0.5f}, {kLogicalWidth, kTopBarHeight - 0.5f}, brush_, 1.0f);
 
-    const float clamped = std::clamp(level, 0.0f, 1.0f);
-    if (clamped > 0.005f) {
-        const float w = (rect.right - rect.left) * clamped;
-        D2D1_COLOR_F col = kColGreen;
-        if (clamped > 0.90f) col = kColToggleRed;
-        else if (clamped > 0.72f) col = kColAmber;
-        brush_->SetColor(col);
-        renderTarget_->FillRoundedRectangle(
-            roundedRect({rect.left, rect.top, rect.left + w, rect.bottom}, 3.f), brush_);
-    }
+    // Crisp architectural Cyan-Teal vertical bar + clean PS5 wordmark
+    brush_->SetColor(kColTeal);
+    renderTarget_->FillRectangle({36.f, 24.f, 39.5f, 52.f}, brush_);
 
-    brush_->SetColor(kColBorder);
-    renderTarget_->DrawRoundedRectangle(roundedRect(rect, 3.f), brush_, 1.f);
-}
-
-void AppWindow::drawPillToggle(const D2D1_RECT_F& rect, const wchar_t* label,
-                               const bool on, const bool hovered, const bool accentRed)
-{
-    D2D1_COLOR_F fill = hovered ? kColPanelHover : kColTrack;
-    if (on) {
-        if (accentRed)
-            fill = hovered ? kColToggleRedH : kColToggleRed;
-        else
-            fill = hovered ? kColAccentHov : kColAccent;
-    }
-    brush_->SetColor(fill);
-    renderTarget_->FillRoundedRectangle(roundedRect(rect, 4.f), brush_);
-
-    brush_->SetColor(on ? fill : kColBorder);
-    renderTarget_->DrawRoundedRectangle(roundedRect(rect, 4.f), brush_, 1.f);
-
-    brush_->SetColor(on ? kColText : kColMuted);
-    renderTarget_->DrawTextW(label, static_cast<UINT32>(wcslen(label)), fontPill_, rect, brush_);
-}
-
-void AppWindow::drawAudioCard()
-{
-    const D2D1_RECT_F card {22.f, 72.f, kLogicalWidth - 22.f, 178.f};
-    brush_->SetColor(kColPanel);
-    renderTarget_->FillRoundedRectangle(roundedRect(card, 6.f), brush_);
-    brush_->SetColor(kColBorder);
-    renderTarget_->DrawRoundedRectangle(roundedRect(card, 6.f), brush_, 1.f);
-
-    // Labels
+    brush_->SetColor(kColInk);
+    renderTarget_->DrawTextW(L"GS RVC", 6, fontTitle_, {52.f, 16.f, 175.f, 60.f}, brush_);
+    const float mainW = measureTextWidth(L"GS RVC", fontTitle_);
     brush_->SetColor(kColMuted);
-    renderTarget_->DrawTextW(L"INPUT", 5, fontLabel_, {34.f, 80.f, 86.f, 106.f}, brush_);
-    renderTarget_->DrawTextW(L"OUTPUT", 6, fontLabel_, {34.f, 112.f, 86.f, 138.f}, brush_);
+    renderTarget_->DrawTextW(L"Realtime", 8, fontTitleSub_,
+                             {52.f + mainW + 10.f, 16.f, 360.f, 60.f}, brush_);
+
+    // Right: Calm single-line PS5 status + telemetry readout (no noisy pill bubble)
+    const int st = worker_.status();
+    const bool hasErr = !validationMessage_.empty() || st == rvc::kStatusError;
+
+    std::wstring statusStr;
+    D2D1_COLOR_F indicatorCol = kColDim;
+    D2D1_COLOR_F textCol = kColMuted;
+
+    if (hasErr) {
+        statusStr = validationMessage_.empty() ? L"Error" : L"Configuration Required";
+        indicatorCol = kColCrimson;
+        textCol = kColCrimson;
+    } else if (st == rvc::kStatusReady) {
+        wchar_t buf[128] {};
+        swprintf_s(buf, L"Active   \u00B7   %.0f ms infer   \u00B7   %.0f ms age   \u00B7   %.0f drop",
+                   worker_.inferMs(), worker_.audioAgeMs(), worker_.droppedBlocks());
+        statusStr = buf;
+        indicatorCol = kColTeal;
+        textCol = kColSecondary;
+    } else if (st == rvc::kStatusLoading || st == rvc::kStatusStarting) {
+        statusStr = statusLabel(st);
+        indicatorCol = kColIce;
+        textCol = kColIce;
+    } else {
+        statusStr = settings_.offPassthrough ? L"Standby   \u00B7   Dry Passthrough" : L"Standby";
+        indicatorCol = settings_.offPassthrough ? kColTeal : kColDim;
+        textCol = kColMuted;
+    }
+
+    const float rightEdge = kLogicalWidth - 44.f;
+    const float strW = measureTextWidth(statusStr, fontBody_);
+    const float sqX = rightEdge - strW - 18.f;
+    const float midY = kTopBarHeight * 0.5f;
+
+    // Crisp 6x6 square status indicator (architectural, not circular)
+    brush_->SetColor(indicatorCol);
+    renderTarget_->FillRectangle({sqX, midY - 3.f, sqX + 6.f, midY + 3.f}, brush_);
+
+    brush_->SetColor(textCol);
+    renderTarget_->DrawTextW(statusStr.c_str(), static_cast<UINT32>(statusStr.size()), fontBody_,
+                             {rightEdge - strW - 2.f, 18.f, rightEdge, 58.f}, brush_);
+}
+
+void AppWindow::drawLeftColumn()
+{
+    brush_->SetColor(kColLeftPlane);
+    renderTarget_->FillRectangle({0.f, kTopBarHeight, kLeftColWidth, kLogicalHeight}, brush_);
+
+    brush_->SetColor(kColHairline);
+    renderTarget_->DrawLine({kLeftColWidth - 0.5f, kTopBarHeight},
+                            {kLeftColWidth - 0.5f, kLogicalHeight}, brush_, 1.0f);
+
+    const float lx = 36.f;
+    const float rx = kLeftColWidth - 36.f;
+
+    // -------------------------------------------------------------------------
+    // 1. Master Engine Switch (Crisp 2px architectural PS5 action button)
+    // -------------------------------------------------------------------------
+    for (const auto& b : buttons_) {
+        if (b.id != ControlId::ToggleEngine)
+            continue;
+        const bool hov = (hoveredControl_ == b.id);
+        const bool on = engineRequested_;
+        const int st = worker_.status();
+        const bool loading = on && (st == rvc::kStatusLoading || st == rvc::kStatusStarting);
+
+        D2D1_COLOR_F bg = hov ? kColActiveFill : kColHoverFill;
+        D2D1_COLOR_F bdr = hov ? kColFocusRing : kColBorder;
+        D2D1_COLOR_F fg = kColInk;
+
+        if (on && !loading) {
+            bg = hov ? kColTealHi : kColTeal;
+            bdr = hov ? kColInk : kColTeal;
+            fg = kColInkDark;
+        } else if (loading) {
+            bg = kColIceSoft;
+            bdr = kColIce;
+            fg = kColIce;
+        }
+
+        brush_->SetColor(bg);
+        renderTarget_->FillRoundedRectangle(sharpRect(b.rect, 2.f), brush_);
+        brush_->SetColor(bdr);
+        renderTarget_->DrawRoundedRectangle(sharpRect(b.rect, 2.f), brush_, hov || on ? 1.5f : 1.0f);
+
+        const wchar_t* label = on ? (loading ? L"Loading Model..." : L"Engine Active") : L"Start Engine";
+        const float glyphR = 8.5f;
+        const float labelW = measureTextWidth(label, fontButton_);
+        const float totalW = glyphR * 2.f + 13.f + labelW;
+        const float startX = (b.rect.left + b.rect.right - totalW) * 0.5f;
+        const float midY = (b.rect.top + b.rect.bottom) * 0.5f;
+
+        drawPowerGlyph(startX + glyphR, midY + 0.5f, glyphR, fg);
+        brush_->SetColor(fg);
+        fontButton_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+        renderTarget_->DrawTextW(label, static_cast<UINT32>(wcslen(label)), fontButton_,
+                                 {startX + glyphR * 2.f + 13.f, b.rect.top, b.rect.right - 8.f, b.rect.bottom}, brush_);
+        fontButton_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
+        break;
+    }
+
+    // Quiet single status line beneath master button
+    std::wstring detail;
+    D2D1_COLOR_F detailCol = kColMuted;
+    if (!validationMessage_.empty()) {
+        detail = utf8ToWide(validationMessage_);
+        detailCol = kColCrimson;
+    } else if (settingsSaveFailed_) {
+        detail = L"Settings save failed — check folder permissions";
+        detailCol = kColCrimson;
+    } else if (lastAudioTelemetry_.loopbackWarning) {
+        detail = L"Loopback warning: Input matches Output";
+        detailCol = kColCrimson;
+    } else if (!lastAudioTelemetry_.active && (engineRequested_ || settings_.offPassthrough)) {
+        detail = lastAudioTelemetry_.statusText;
+        detailCol = kColIce;
+    } else if (worker_.status() == rvc::kStatusOff) {
+        detail = settings_.offPassthrough
+            ? L"Dry microphone passthrough enabled"
+            : L"Ready to start voice conversion";
+        detailCol = kColMuted;
+    } else {
+        detail = utf8ToWide(worker_.statusText());
+        if (worker_.status() == rvc::kStatusReady) detailCol = kColTeal;
+        else if (worker_.status() == rvc::kStatusError) detailCol = kColCrimson;
+        else detailCol = kColIce;
+    }
+    brush_->SetColor(detailCol);
+    renderTarget_->DrawTextW(detail.c_str(), static_cast<UINT32>(detail.size()), fontCaption_,
+                             statusLineRect_, brush_);
+
+    // -------------------------------------------------------------------------
+    // 2. Audio Section
+    // -------------------------------------------------------------------------
+    brush_->SetColor(kColInk);
+    renderTarget_->DrawTextW(L"Audio", 5, fontHeading_, {lx, 212.f, 260.f, 242.f}, brush_);
+
+    for (const auto& b : buttons_) {
+        if (b.id == ControlId::RefreshDevices) {
+            const bool hov = (hoveredControl_ == b.id);
+            if (hov) {
+                brush_->SetColor(kColHoverFill);
+                renderTarget_->FillRoundedRectangle(sharpRect(b.rect, 2.f), brush_);
+                brush_->SetColor(kColFocusRing);
+                renderTarget_->DrawRoundedRectangle(sharpRect(b.rect, 2.f), brush_, 1.2f);
+            }
+            brush_->SetColor(hov ? kColInk : kColMuted);
+            fontCaption_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
+            renderTarget_->DrawTextW(L"Refresh", 7, fontCaption_, b.rect, brush_);
+            fontCaption_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+            break;
+        }
+    }
+
+    brush_->SetColor(kColMuted);
+    renderTarget_->DrawTextW(L"Input", 5, fontCaption_, {lx, 246.f, rx, 266.f}, brush_);
+    renderTarget_->DrawTextW(L"Output", 6, fontCaption_, {lx, 320.f, rx, 340.f}, brush_);
 
     auto drawSelector = [&](ControlId id, const std::wstring& text) {
         for (const auto& b : buttons_) {
             if (b.id != id) continue;
             const bool hov = (hoveredControl_ == id);
-            brush_->SetColor(hov ? kColPanelHover : kColTrack);
-            renderTarget_->FillRoundedRectangle(roundedRect(b.rect, 4.f), brush_);
-            brush_->SetColor(hov ? kColAccent : kColBorder);
-            renderTarget_->DrawRoundedRectangle(roundedRect(b.rect, 4.f), brush_, 1.f);
+            brush_->SetColor(hov ? kColActiveFill : kColHoverFill);
+            renderTarget_->FillRoundedRectangle(sharpRect(b.rect, 2.f), brush_);
+            brush_->SetColor(hov ? kColFocusRing : kColBorder);
+            renderTarget_->DrawRoundedRectangle(sharpRect(b.rect, 2.f), brush_, hov ? 1.5f : 1.0f);
 
-            brush_->SetColor(kColText);
-            D2D1_RECT_F textRect {b.rect.left + 10.f, b.rect.top, b.rect.right - 26.f, b.rect.bottom};
-            renderTarget_->DrawTextW(text.c_str(), static_cast<UINT32>(text.size()), fontPath_, textRect, brush_);
+            brush_->SetColor(kColInk);
+            renderTarget_->DrawTextW(text.c_str(), static_cast<UINT32>(text.size()), fontBody_,
+                                     {b.rect.left + 12.f, b.rect.top, b.rect.right - 30.f, b.rect.bottom}, brush_);
 
-            // Crisp vector dropdown chevron
-            const float cx = b.rect.right - 14.f;
+            const float cx = b.rect.right - 15.f;
             const float cy = (b.rect.top + b.rect.bottom) * 0.5f;
-            brush_->SetColor(kColMuted);
-            renderTarget_->DrawLine({cx - 4.f, cy - 2.f}, {cx, cy + 2.5f}, brush_, 1.5f);
-            renderTarget_->DrawLine({cx, cy + 2.5f}, {cx + 4.f, cy - 2.f}, brush_, 1.5f);
+            brush_->SetColor(hov ? kColInk : kColMuted);
+            renderTarget_->DrawLine({cx - 4.5f, cy - 2.2f}, {cx, cy + 2.4f}, brush_, 1.5f);
+            renderTarget_->DrawLine({cx, cy + 2.4f}, {cx + 4.5f, cy - 2.2f}, brush_, 1.5f);
             break;
         }
     };
-
     drawSelector(ControlId::InputDevice, displayInputName());
     drawSelector(ControlId::OutputDevice, displayOutputName());
+    drawFlatMeter(inputMeterRect_, smoothInMeter_, peakHoldIn_);
+    drawFlatMeter(outputMeterRect_, smoothOutMeter_, peakHoldOut_);
 
-    drawLevelMeter(inputMeterRect_, smoothInMeter_);
-    drawLevelMeter(outputMeterRect_, smoothOutMeter_);
-
-    // Refresh button
-    for (const auto& b : buttons_) {
-        if (b.id == ControlId::RefreshDevices) {
-            const bool hov = (hoveredControl_ == ControlId::RefreshDevices);
-            brush_->SetColor(hov ? kColPanelHover : kColTrack);
-            renderTarget_->FillRoundedRectangle(roundedRect(b.rect, 4.f), brush_);
-            brush_->SetColor(hov ? kColAccent : kColBorder);
-            renderTarget_->DrawRoundedRectangle(roundedRect(b.rect, 4.f), brush_, 1.f);
-            brush_->SetColor(kColText);
-            renderTarget_->DrawTextW(L"REFRESH", 7, fontPill_, b.rect, brush_);
-        } else if (b.id == ControlId::OffPassthrough) {
-            drawPillToggle(b.rect, settings_.offPassthrough ? L"OFF: PASSTHROUGH" : L"OFF: MUTE (FREE MIC)",
-                           settings_.offPassthrough, hoveredControl_ == b.id);
-        } else if (b.id == ControlId::AutoStartEngine) {
-            drawPillToggle(b.rect, settings_.autoStartEngine ? L"AUTO-START: ON" : L"AUTO-START: OFF",
-                           settings_.autoStartEngine, hoveredControl_ == b.id);
-        } else if (b.id == ControlId::MinimizeToTray) {
-            drawPillToggle(b.rect, settings_.minimizeToTray ? L"MIN TO TRAY: ON" : L"MIN TO TRAY: OFF",
-                           settings_.minimizeToTray, hoveredControl_ == b.id);
-        } else if (b.id == ControlId::StartAtLogin) {
-            drawPillToggle(b.rect, settings_.startAtLogin ? L"START AT LOGIN: ON" : L"START AT LOGIN: OFF",
-                           settings_.startAtLogin, hoveredControl_ == b.id);
-        }
+    std::wstring audioNote;
+    D2D1_COLOR_F noteCol = kColDim;
+    if (lastAudioTelemetry_.loopbackWarning) {
+        audioNote = L"Loopback warning";
+        noteCol = kColCrimson;
+    } else if (lastAudioTelemetry_.active) {
+        const std::wstring sr = (lastAudioTelemetry_.sampleRate % 1000 == 0)
+            ? std::to_wstring(lastAudioTelemetry_.sampleRate / 1000)
+            : (std::to_wstring(lastAudioTelemetry_.sampleRate / 1000) + L"."
+               + std::to_wstring((lastAudioTelemetry_.sampleRate % 1000) / 100));
+        audioNote = L"WASAPI " + sr + L" kHz  \u00B7  " + std::to_wstring(lastAudioTelemetry_.captureBufferFrames) + L" frames";
+        noteCol = kColTeal;
+    } else {
+        audioNote = L"Audio idle";
     }
+    brush_->SetColor(noteCol);
+    renderTarget_->DrawTextW(audioNote.c_str(), static_cast<UINT32>(audioNote.size()), fontCaption_,
+                             {lx, 392.f, rx, 412.f}, brush_);
 
-    // Compact audio status next to output meter
-    D2D1_COLOR_F stCol = kColMuted;
-    if (lastAudioTelemetry_.loopbackWarning) stCol = kColRedText;
-    else if (lastAudioTelemetry_.active) stCol = kColGreen;
-    else if (lastAudioTelemetry_.statusText.find(L"failed") != std::wstring::npos
-             || lastAudioTelemetry_.statusText.find(L"unavailable") != std::wstring::npos)
-        stCol = kColAmber;
+    // -------------------------------------------------------------------------
+    // 3. Model & Paths (Borderless flat PS5 list rows)
+    // -------------------------------------------------------------------------
+    brush_->SetColor(kColInk);
+    renderTarget_->DrawTextW(L"Model & Paths", 13, fontHeading_, {lx, 428.f, rx, 458.f}, brush_);
 
-    brush_->SetColor(stCol);
-    const std::wstring shortAudio = lastAudioTelemetry_.active && !lastAudioTelemetry_.loopbackWarning
-        ? (std::to_wstring(lastAudioTelemetry_.sampleRate / 1000) + L"k LIVE")
-        : (lastAudioTelemetry_.loopbackWarning ? L"LOOPBACK!" : L"IDLE");
-    renderTarget_->DrawTextW(shortAudio.c_str(), static_cast<UINT32>(shortAudio.size()),
-                             fontPill_, audioStatusRect_, brush_);
-}
-
-void AppWindow::drawPathsSection()
-{
-    const wchar_t* labels[4] = {L"RVC ROOT", L"PYTHON", L"MODEL", L"INDEX"};
+    const wchar_t* labels[4] = {L"Voice Model", L"Index File", L"RVC Root", L"Python Runtime"};
+    const ControlId browseIds[4] = {
+        ControlId::BrowseModel, ControlId::BrowseIndex,
+        ControlId::BrowseRvcRoot, ControlId::BrowsePython
+    };
     const std::wstring values[4] = {
-        utf8ToWide(settings_.rvcRoot),
-        utf8ToWide(settings_.pythonPath),
         filePartWide(settings_.modelPath),
-        filePartWide(settings_.indexPath)
+        filePartWide(settings_.indexPath),
+        utf8ToWide(settings_.rvcRoot),
+        utf8ToWide(settings_.pythonPath)
     };
 
     for (int i = 0; i < 4; ++i) {
-        const auto& r = pathValueRects_[i];
-        brush_->SetColor(kColMuted);
-        renderTarget_->DrawTextW(labels[i], static_cast<UINT32>(wcslen(labels[i])),
-                                 fontLabel_, {22.f, r.top, 90.f, r.bottom}, brush_);
+        const auto& r = pathRowRects_[i];
+        const bool hov = (hoveredControl_ == browseIds[i]);
+        if (hov) {
+            brush_->SetColor(kColHoverFill);
+            renderTarget_->FillRoundedRectangle(sharpRect(r, 2.f), brush_);
+            brush_->SetColor(kColFocusRing);
+            renderTarget_->DrawRoundedRectangle(sharpRect(r, 2.f), brush_, 1.5f);
+        } else {
+            brush_->SetColor(kColHairline);
+            renderTarget_->DrawLine({r.left, r.bottom}, {r.right, r.bottom}, brush_, 1.0f);
+        }
 
-        brush_->SetColor(kColPanel);
-        renderTarget_->FillRoundedRectangle(roundedRect(r, 4.f), brush_);
+        if (i == 0) {
+            brush_->SetColor(kColTeal);
+            renderTarget_->FillRectangle({r.left, r.top + 9.f, r.left + 3.f, r.bottom - 9.f}, brush_);
+        }
+
+        const float textL = (i == 0) ? r.left + 12.f : r.left + 8.f;
+        const float textR = (i == 1) ? r.right - 44.f : r.right - 26.f;
+
+        brush_->SetColor(i == 0 ? kColTeal : kColMuted);
+        renderTarget_->DrawTextW(labels[i], static_cast<UINT32>(wcslen(labels[i])), fontCaption_,
+                                 {textL, r.top + 4.f, textR, r.top + 22.f}, brush_);
 
         const bool empty = values[i].empty();
-        brush_->SetColor(empty ? kColMuted : kColText);
-        const std::wstring shown = empty ? (i == 3 ? L"(Optional)" : L"(Not selected)") : values[i];
-        renderTarget_->DrawTextW(shown.c_str(), static_cast<UINT32>(shown.size()), fontPath_,
-                                 {r.left + 10.f, r.top, r.right - 8.f, r.bottom}, brush_);
-    }
+        const std::wstring shown = empty ? (i == 1 ? L"None (optional)" : L"Select...") : values[i];
+        brush_->SetColor(empty ? kColDim : (i == 0 ? kColInk : kColSecondary));
+        renderTarget_->DrawTextW(shown.c_str(), static_cast<UINT32>(shown.size()), fontBody_,
+                                 {textL, r.top + 22.f, textR, r.bottom - 4.f}, brush_);
 
-    for (const auto& b : buttons_) {
-        if (b.id == ControlId::BrowseRvcRoot || b.id == ControlId::BrowsePython
-            || b.id == ControlId::BrowseModel || b.id == ControlId::BrowseIndex) {
-            const bool hov = (hoveredControl_ == b.id);
-            brush_->SetColor(hov ? kColAccentHov : kColAccent);
-            renderTarget_->FillRoundedRectangle(roundedRect(b.rect, 4.f), brush_);
-            brush_->SetColor(kColText);
-            renderTarget_->DrawTextW(L"...", 3, fontValueCenter_, b.rect, brush_);
-        } else if (b.id == ControlId::ClearIndex) {
-            const bool hov = (hoveredControl_ == b.id);
-            brush_->SetColor(hov ? kColPanelHover : kColPanel);
-            renderTarget_->FillRoundedRectangle(roundedRect(b.rect, 4.f), brush_);
-            brush_->SetColor(kColBorder);
-            renderTarget_->DrawRoundedRectangle(roundedRect(b.rect, 4.f), brush_, 1.f);
-            brush_->SetColor(kColMuted);
-            renderTarget_->DrawTextW(L"\u00D7", 1, fontValueCenter_, b.rect, brush_);
+        if (i != 1) {
+            const float cx = r.right - 12.f;
+            const float cy = (r.top + r.bottom) * 0.5f;
+            brush_->SetColor(hov ? kColInk : kColDim);
+            renderTarget_->DrawLine({cx - 3.f, cy - 4.5f}, {cx + 2.f, cy}, brush_, 1.5f);
+            renderTarget_->DrawLine({cx + 2.f, cy}, {cx - 3.f, cy + 4.5f}, brush_, 1.5f);
         }
     }
 
-    // Status detail line (shows validation error, audio warning, or worker status)
-    std::wstring detail;
-    D2D1_COLOR_F detailCol = kColAmber;
-    if (!validationMessage_.empty()) {
-        detail = utf8ToWide(validationMessage_);
-        detailCol = kColRedText;
-    } else if (lastAudioTelemetry_.loopbackWarning) {
-        detail = lastAudioTelemetry_.statusText;
-        detailCol = kColRedText;
-    } else if (!lastAudioTelemetry_.active && (engineRequested_ || settings_.offPassthrough)) {
-        detail = lastAudioTelemetry_.statusText;
-        detailCol = kColAmber;
-    } else {
-        detail = utf8ToWide(worker_.statusText());
-        if (lastAudioTelemetry_.active)
-            detail += L"  |  " + lastAudioTelemetry_.statusText;
-        detailCol = worker_.status() == rvc::kStatusReady ? kColGreen
-            : (worker_.status() == rvc::kStatusError ? kColRedText : kColAmber);
+    for (const auto& b : buttons_) {
+        if (b.id == ControlId::ClearIndex) {
+            const bool hov = (hoveredControl_ == b.id);
+            if (hov) {
+                brush_->SetColor(kColHoverFill);
+                renderTarget_->FillRoundedRectangle(sharpRect(b.rect, 2.f), brush_);
+                brush_->SetColor(kColCrimson);
+                renderTarget_->DrawRoundedRectangle(sharpRect(b.rect, 2.f), brush_, 1.2f);
+            }
+            brush_->SetColor(hov ? kColInk : kColMuted);
+            renderTarget_->DrawTextW(L"\u00D7", 1, fontButton_, b.rect, brush_);
+            break;
+        }
     }
-    brush_->SetColor(detailCol);
-    renderTarget_->DrawTextW(detail.c_str(), static_cast<UINT32>(detail.size()), fontSub_,
-                             pathDetailRect_, brush_);
+
+    // -------------------------------------------------------------------------
+    // 4. Preferences (4 clean PS5 flat toggle rows)
+    // -------------------------------------------------------------------------
+    brush_->SetColor(kColInk);
+    renderTarget_->DrawTextW(L"Preferences", 11, fontHeading_, {lx, 686.f, rx, 716.f}, brush_);
+
+    struct PrefDef {
+        ControlId id;
+        const wchar_t* label;
+        bool on;
+    };
+    const PrefDef prefs[4] = {
+        {ControlId::OffPassthrough,  L"Dry Passthrough When Off", settings_.offPassthrough},
+        {ControlId::AutoStartEngine, L"Auto-Start on Launch",     settings_.autoStartEngine},
+        {ControlId::MinimizeToTray,  L"Minimize to System Tray",  settings_.minimizeToTray},
+        {ControlId::StartAtLogin,    L"Start at Windows Login",   settings_.startAtLogin},
+    };
+
+    for (const auto& p : prefs) {
+        for (const auto& b : buttons_) {
+            if (b.id != p.id) continue;
+            const bool hov = (hoveredControl_ == p.id);
+            if (hov) {
+                brush_->SetColor(kColHoverFill);
+                renderTarget_->FillRoundedRectangle(sharpRect(b.rect, 2.f), brush_);
+                brush_->SetColor(kColFocusRing);
+                renderTarget_->DrawRoundedRectangle(sharpRect(b.rect, 2.f), brush_, 1.4f);
+            } else {
+                brush_->SetColor(kColHairline);
+                renderTarget_->DrawLine({b.rect.left, b.rect.bottom}, {b.rect.right, b.rect.bottom}, brush_, 1.0f);
+            }
+
+            brush_->SetColor(p.on || hov ? kColInk : kColSecondary);
+            renderTarget_->DrawTextW(p.label, static_cast<UINT32>(wcslen(p.label)), fontBody_,
+                                     {b.rect.left + 8.f, b.rect.top, b.rect.right - 52.f, b.rect.bottom}, brush_);
+            drawSharpToggle(b.rect.right - 8.f, (b.rect.top + b.rect.bottom) * 0.5f, p.on, hov);
+            break;
+        }
+    }
 }
 
-void AppWindow::drawSliders()
+void AppWindow::drawSliderRow(const SliderSpec& s, const bool warnAccent)
 {
+    const bool active = (draggingSlider_ == s.id);
+    const bool hovered = (hoveredControl_ == s.id);
+
+    // Borderless PS5 minimalist item: whisper-thin bottom hairline idle, crisp focus frame on hover/drag
+    if (active || hovered) {
+        brush_->SetColor(active ? kColActiveFill : kColHoverFill);
+        renderTarget_->FillRoundedRectangle(sharpRect(s.cardRect, 2.f), brush_);
+        brush_->SetColor(warnAccent ? kColCrimson : (active ? kColTeal : kColFocusRing));
+        renderTarget_->DrawRoundedRectangle(sharpRect(s.cardRect, 2.f), brush_, 1.5f);
+    } else {
+        brush_->SetColor(warnAccent ? kColCrimson : kColHairline);
+        renderTarget_->DrawLine({s.cardRect.left, s.cardRect.bottom},
+                                {s.cardRect.right, s.cardRect.bottom}, brush_, 1.0f);
+    }
+
+    // Label top-left
+    brush_->SetColor(warnAccent ? kColCrimson : (active || hovered ? kColInk : kColSecondary));
+    renderTarget_->DrawTextW(s.label, static_cast<UINT32>(wcslen(s.label)), fontLabel_,
+                             {s.cardRect.left + 14.f, s.cardRect.top + 8.f,
+                              s.cardRect.right - 110.f, s.cardRect.top + 36.f}, brush_);
+
+    // Crisp numeric readout top-right
+    const double val = getSliderValue(s.id);
+    const std::wstring valText = formatSliderValue(s, val);
+    if (inlineEditControl_ != s.id) {
+        brush_->SetColor(warnAccent ? kColCrimson : (active ? kColTealHi : kColInk));
+        renderTarget_->DrawTextW(valText.c_str(), static_cast<UINT32>(valText.size()), fontValue_,
+                                 {s.cardRect.left + 120.f, s.cardRect.top + 8.f,
+                                  s.cardRect.right - 14.f, s.cardRect.top + 36.f}, brush_);
+    }
+
+    // Razor-clean 3px straight fader bar + crisp architectural vertical thumb (no round rings)
+    const float midY = (s.trackRect.top + s.trackRect.bottom) * 0.5f;
+    const float norm = static_cast<float>(std::clamp((val - s.minVal) / (s.maxVal - s.minVal), 0.0, 1.0));
+    const float trackW = s.trackRect.right - s.trackRect.left;
+    const float thumbX = s.trackRect.left + norm * trackW;
+
+    brush_->SetColor(kColTrack);
+    renderTarget_->FillRectangle({s.trackRect.left, midY - 1.5f, s.trackRect.right, midY + 1.5f}, brush_);
+
+    if (s.bipolar && s.minVal < 0.0 && s.maxVal > 0.0) {
+        const float zeroNorm = static_cast<float>((0.0 - s.minVal) / (s.maxVal - s.minVal));
+        const float zeroX = s.trackRect.left + zeroNorm * trackW;
+        brush_->SetColor(kColBorder);
+        renderTarget_->FillRectangle({zeroX - 0.5f, midY - 6.f, zeroX + 0.5f, midY + 6.f}, brush_);
+
+        const float fillL = std::min(zeroX, thumbX);
+        const float fillR = std::max(zeroX, thumbX);
+        brush_->SetColor(warnAccent ? kColCrimson : kColTeal);
+        renderTarget_->FillRectangle({fillL, midY - 1.5f, fillR, midY + 1.5f}, brush_);
+    } else {
+        brush_->SetColor(warnAccent ? kColCrimson : kColTeal);
+        renderTarget_->FillRectangle({s.trackRect.left, midY - 1.5f, thumbX, midY + 1.5f}, brush_);
+    }
+
+    // Crisp vertical precision indicator (4 x 16, 1px corner)
+    const float halfW = (active || hovered) ? 2.5f : 2.0f;
+    const float halfH = (active || hovered) ? 8.5f : 7.0f;
+    const D2D1_RECT_F thumb {thumbX - halfW, midY - halfH, thumbX + halfW, midY + halfH};
+    brush_->SetColor(warnAccent ? kColCrimson : (active ? kColTealHi : kColInk));
+    renderTarget_->FillRoundedRectangle(sharpRect(thumb, 1.f), brush_);
+}
+
+void AppWindow::drawRightWorkspace()
+{
+    const float wx0 = kLeftColWidth + 52.f;
+    const float wx1 = kLogicalWidth - 44.f;
+
+    // Section 1: Voice
+    brush_->SetColor(kColInk);
+    renderTarget_->DrawTextW(L"Voice", 5, fontHeading_, {wx0, 102.f, 760.f, 136.f}, brush_);
+
+    // Subtle section separator
+    brush_->SetColor(kColHairline);
+    renderTarget_->DrawLine({wx0, 502.f}, {wx1, 502.f}, brush_, 1.0f);
+
+    // Section 2: Engine & Latency
+    brush_->SetColor(kColInk);
+    renderTarget_->DrawTextW(L"Engine & Latency", 16, fontHeading_, {wx0, 522.f, 820.f, 556.f}, brush_);
+
+    // Render all 11 minimalist PS5 faders
+    const bool budgetTight = settings_.maxLatencyMs < settings_.blockMs * 2.0;
     for (const auto& s : sliders_) {
-        const bool active = (draggingSlider_ == s.id);
-        const bool hovered = (hoveredControl_ == s.id);
-
-        brush_->SetColor(hovered || active ? kColPanelHover : kColPanel);
-        renderTarget_->FillRoundedRectangle(roundedRect(s.cardRect, 5.f), brush_);
-        if (active) {
-            brush_->SetColor(kColAccent);
-            renderTarget_->DrawRoundedRectangle(roundedRect(s.cardRect, 5.f), brush_, 1.f);
-        }
-
-        // Top label
-        brush_->SetColor(kColMuted);
-        fontLabel_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
-        renderTarget_->DrawTextW(s.label, static_cast<UINT32>(wcslen(s.label)), fontLabel_,
-                                 {s.cardRect.left + 8.f, s.cardRect.top + 2.f,
-                                  s.cardRect.right - 8.f, s.cardRect.top + 16.f}, brush_);
-        fontLabel_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
-
-        // Value text
-        const double val = getSliderValue(s.id);
-        const std::wstring valText = formatSliderValue(s, val);
-        if (inlineEditControl_ != s.id) {
-            brush_->SetColor(kColText);
-            renderTarget_->DrawTextW(valText.c_str(), static_cast<UINT32>(valText.size()), fontValueCenter_,
-                                     {s.cardRect.left + 8.f, s.cardRect.top + 14.f,
-                                      s.cardRect.right - 8.f, s.cardRect.top + 32.f}, brush_);
-        }
-
-        // Track
-        const float midY = (s.trackRect.top + s.trackRect.bottom) * 0.5f;
-        const float norm = static_cast<float>(std::clamp((val - s.minVal) / (s.maxVal - s.minVal), 0.0, 1.0));
-        const float thumbX = s.trackRect.left + norm * (s.trackRect.right - s.trackRect.left);
-
-        brush_->SetColor(kColTrack);
-        renderTarget_->FillRoundedRectangle(
-            roundedRect({s.trackRect.left, midY - 2.5f, s.trackRect.right, midY + 2.5f}, 2.5f), brush_);
-
-        brush_->SetColor(kColAccent);
-        renderTarget_->FillRoundedRectangle(
-            roundedRect({s.trackRect.left, midY - 2.5f, thumbX, midY + 2.5f}, 2.5f), brush_);
-
-        // Thumb
-        brush_->SetColor(active || hovered ? kColAccentHov : kColAccent);
-        renderTarget_->FillEllipse(D2D1::Ellipse({thumbX, midY}, active ? 7.f : 6.f, active ? 7.f : 6.f), brush_);
-        brush_->SetColor(kColText);
-        renderTarget_->FillEllipse(D2D1::Ellipse({thumbX, midY}, 2.2f, 2.2f), brush_);
-    }
-}
-
-void AppWindow::drawOverloadSection()
-{
-    for (const auto& b : buttons_) {
-        if (b.id != ControlId::ToggleGpuPriority)
-            continue;
-        const bool hov = (hoveredControl_ == b.id);
-        brush_->SetColor(kColPanel);
-        renderTarget_->FillRoundedRectangle(roundedRect(b.rect, 5.f), brush_);
-
-        brush_->SetColor(kColMuted);
-        fontLabel_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
-        renderTarget_->DrawTextW(L"GPU PRIORITY", 12, fontLabel_,
-                                 {b.rect.left, b.rect.top + 2.f, b.rect.right, b.rect.top + 20.f}, brush_);
-        fontLabel_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
-
-        const D2D1_RECT_F inner {b.rect.left + 10.f, b.rect.top + 20.f, b.rect.right - 10.f, b.rect.bottom - 5.f};
-        drawPillToggle(inner, settings_.gpuPriority ? L"ON" : L"OFF", settings_.gpuPriority, hov, true);
+        const bool warn = (s.id == ControlId::SliderMaxLatency && budgetTight);
+        drawSliderRow(s, warn);
     }
 
-    const std::wstring gpuText = utf8ToWide(worker_.gpuPriorityText());
-    brush_->SetColor(kColMuted);
-    renderTarget_->DrawTextW(gpuText.c_str(), static_cast<UINT32>(gpuText.size()), fontSub_,
-                             gpuStatusRect_, brush_);
-
-    std::wstring hint;
-    D2D1_COLOR_F hintCol = kColAmber;
-    if (settingsSaveFailed_) {
-        hint = L"Could not save settings.ini; check %LOCALAPPDATA%\\GS RVC Realtime permissions";
-        hintCol = kColRedText;
-    } else if (settings_.maxLatencyMs < settings_.blockMs * 2.0) {
-        hint = L"Latency budget is tight relative to BLOCK: audio may be dropped; lower BLOCK or raise budget";
-        hintCol = kColRedText;
-    } else {
-        hint = L"Latency budget covers plugin queues + inference; right-click slider to reset, double-click to type value";
-        hintCol = kColAmber;
-    }
-    brush_->SetColor(hintCol);
-    renderTarget_->DrawTextW(hint.c_str(), static_cast<UINT32>(hint.size()), fontSub_,
-                             latencyHintRect_, brush_);
-}
-
-void AppWindow::drawBottomBar()
-{
-    brush_->SetColor(kColMuted);
-    renderTarget_->DrawTextW(L"F0 METHOD", 9, fontLabel_, {22.f, 594.f, 92.f, 638.f}, brush_);
-
-    for (const auto& b : buttons_) {
-        if (b.id == ControlId::F0Method) {
-            const bool hov = (hoveredControl_ == b.id);
-            brush_->SetColor(hov ? kColPanelHover : kColPanel);
-            renderTarget_->FillRoundedRectangle(roundedRect(b.rect, 5.f), brush_);
-            brush_->SetColor(hov ? kColAccent : kColBorder);
-            renderTarget_->DrawRoundedRectangle(roundedRect(b.rect, 5.f), brush_, 1.f);
-            brush_->SetColor(kColText);
-            const wchar_t* name = f0MethodName(settings_.f0Method);
-            renderTarget_->DrawTextW(name, static_cast<UINT32>(wcslen(name)), fontValueCenter_, b.rect, brush_);
-        } else if (b.id == ControlId::ToggleEngine) {
-            const bool hov = (hoveredControl_ == b.id);
-            const bool on = engineRequested_;
-            D2D1_COLOR_F fill = on ? (hov ? kColToggleRedH : kColToggleRed)
-                                   : (hov ? kColPanelHover : kColPanel);
-            brush_->SetColor(fill);
-            renderTarget_->FillRoundedRectangle(roundedRect(b.rect, 6.f), brush_);
-            brush_->SetColor(on ? fill : kColAccent);
-            renderTarget_->DrawRoundedRectangle(roundedRect(b.rect, 6.f), brush_, 1.5f);
-
-            const wchar_t* label = on ? L"ENGINE  ON" : L"ENGINE  OFF";
-            brush_->SetColor(kColText);
-            renderTarget_->DrawTextW(label, static_cast<UINT32>(wcslen(label)), fontButton_, b.rect, brush_);
+    if (budgetTight) {
+        if (const auto* s = findSlider(ControlId::SliderMaxLatency)) {
+            const wchar_t* warnText = L"Tight (< 2\u00D7 Block)";
+            brush_->SetColor(kColCrimson);
+            renderTarget_->DrawTextW(warnText, static_cast<UINT32>(wcslen(warnText)), fontCaption_,
+                                     {s->cardRect.left + 150.f, s->cardRect.top + 10.f,
+                                      s->cardRect.right - 96.f, s->cardRect.top + 36.f}, brush_);
         }
     }
+
+    // F0 Method clean PS5 flat horizontal tab strip
+    {
+        brush_->SetColor(kColHairline);
+        renderTarget_->DrawLine({f0GroupRect_.left, f0GroupRect_.bottom},
+                                {f0GroupRect_.right, f0GroupRect_.bottom}, brush_, 1.0f);
+
+        brush_->SetColor(kColSecondary);
+        renderTarget_->DrawTextW(L"F0 Method", 9, fontLabel_,
+                                 {f0GroupRect_.left + 14.f, f0GroupRect_.top + 6.f,
+                                  f0GroupRect_.right - 14.f, f0GroupRect_.top + 32.f}, brush_);
+
+        const ControlId f0Ids[3] = {ControlId::F0Rmvpe, ControlId::F0Fcpe, ControlId::F0Pm};
+        const wchar_t* f0Labels[3] = {L"RMVPE", L"FCPE", L"PM"};
+        for (int i = 0; i < 3; ++i) {
+            for (const auto& b : buttons_) {
+                if (b.id != f0Ids[i]) continue;
+                const bool selected = (settings_.f0Method == i);
+                const bool hov = (hoveredControl_ == b.id);
+
+                if (selected) {
+                    brush_->SetColor(kColTealSoft);
+                    renderTarget_->FillRoundedRectangle(sharpRect(b.rect, 2.f), brush_);
+                    brush_->SetColor(kColTeal);
+                    renderTarget_->FillRectangle({b.rect.left, b.rect.bottom - 2.5f, b.rect.right, b.rect.bottom}, brush_);
+                } else if (hov) {
+                    brush_->SetColor(kColHoverFill);
+                    renderTarget_->FillRoundedRectangle(sharpRect(b.rect, 2.f), brush_);
+                }
+                if (hov) {
+                    brush_->SetColor(selected ? kColTealHi : kColFocusRing);
+                    renderTarget_->DrawRoundedRectangle(sharpRect(b.rect, 2.f), brush_, 1.3f);
+                }
+
+                brush_->SetColor(selected ? kColInk : (hov ? kColSecondary : kColMuted));
+                fontBody_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
+                renderTarget_->DrawTextW(f0Labels[i], static_cast<UINT32>(wcslen(f0Labels[i])), fontBody_, b.rect, brush_);
+                fontBody_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+            }
+        }
+    }
+
+    // GPU Priority clean PS5 full-width toggle row
+    {
+        const bool hov = (hoveredControl_ == ControlId::ToggleGpuPriority);
+        if (hov) {
+            brush_->SetColor(kColHoverFill);
+            renderTarget_->FillRoundedRectangle(sharpRect(gpuRowRect_, 2.f), brush_);
+            brush_->SetColor(kColFocusRing);
+            renderTarget_->DrawRoundedRectangle(sharpRect(gpuRowRect_, 2.f), brush_, 1.5f);
+        } else {
+            brush_->SetColor(kColHairline);
+            renderTarget_->DrawLine({gpuRowRect_.left, gpuRowRect_.bottom},
+                                    {gpuRowRect_.right, gpuRowRect_.bottom}, brush_, 1.0f);
+        }
+
+        brush_->SetColor(kColInk);
+        renderTarget_->DrawTextW(L"GPU Priority", 12, fontLabel_,
+                                 {gpuRowRect_.left + 14.f, gpuRowRect_.top + 8.f,
+                                  gpuRowRect_.right - 90.f, gpuRowRect_.top + 34.f}, brush_);
+
+        const std::string rawGpu = worker_.gpuPriorityText();
+        const bool gpuHigh = (worker_.status() == rvc::kStatusReady) && settings_.gpuPriority
+            && rawGpu.find("HIGH") != std::string::npos;
+        const std::wstring gpuText = utf8ToWide(rawGpu);
+        brush_->SetColor(gpuHigh ? kColTeal : kColMuted);
+        renderTarget_->DrawTextW(gpuText.c_str(), static_cast<UINT32>(gpuText.size()), fontCaption_,
+                                 {gpuRowRect_.left + 14.f, gpuRowRect_.top + 34.f,
+                                  gpuRowRect_.right - 90.f, gpuRowRect_.bottom - 6.f}, brush_);
+
+        drawSharpToggle(gpuRowRect_.right - 14.f, (gpuRowRect_.top + gpuRowRect_.bottom) * 0.5f,
+                        settings_.gpuPriority, hov);
+    }
+
+    // Quiet minimalist interaction hint aligned with Preferences bottom
+    const wchar_t* hintText = L"Double-click any value to type   \u00B7   Right-click to reset   \u00B7   Scroll wheel to fine-tune";
+    brush_->SetColor(kColDim);
+    renderTarget_->DrawTextW(hintText, static_cast<UINT32>(wcslen(hintText)), fontCaption_,
+                             {wx0 + 14.f, 838.f, wx1, 868.f}, brush_);
 }
 
 AppWindow::SliderSpec* AppWindow::findSlider(const ControlId id)
@@ -1255,14 +1608,15 @@ void AppWindow::setSliderValue(const ControlId id, double value, const bool imme
 std::wstring AppWindow::formatSliderValue(const SliderSpec& spec, const double val) const
 {
     wchar_t buf[64] {};
+    const wchar_t* sign = (spec.bipolar && val > 0.0005) ? L"+" : L"";
     if (spec.decimals == 0)
-        swprintf_s(buf, L"%.0f%ls", val, spec.unit);
+        swprintf_s(buf, L"%ls%.0f%ls", sign, val, spec.unit);
     else if (spec.decimals == 1)
-        swprintf_s(buf, L"%.1f%ls", val, spec.unit);
+        swprintf_s(buf, L"%ls%.1f%ls", sign, val, spec.unit);
     else if (spec.decimals == 2)
-        swprintf_s(buf, L"%.2f%ls", val, spec.unit);
+        swprintf_s(buf, L"%ls%.2f%ls", sign, val, spec.unit);
     else
-        swprintf_s(buf, L"%.3f%ls", val, spec.unit);
+        swprintf_s(buf, L"%ls%.3f%ls", sign, val, spec.unit);
     return buf;
 }
 
@@ -1295,8 +1649,6 @@ void AppWindow::onLButtonDown(const float x, const float y)
     closeInlineEdit(true);
 
     if (auto* s = hitTestSlider(x, y)) {
-        // Clicking the track jumps & drags immediately; clicking the value text area above
-        // avoids accidental jumps when double-clicking to type an exact number.
         if (y >= s->trackRect.top - 8.f) {
             preClickSlider_ = s->id;
             preClickValue_ = getSliderValue(s->id);
@@ -1370,9 +1722,18 @@ void AppWindow::onLButtonDown(const float x, const float y)
             markSettingsDirty();
             InvalidateRect(hwnd_, nullptr, FALSE);
             return;
-        case ControlId::F0Method:
-            showF0Menu(b.rect);
+        case ControlId::F0Rmvpe:
+        case ControlId::F0Fcpe:
+        case ControlId::F0Pm: {
+            const int method = (b.id == ControlId::F0Fcpe) ? 1 : (b.id == ControlId::F0Pm ? 2 : 0);
+            if (settings_.f0Method != method) {
+                settings_.f0Method = method;
+                worker_.setParameter(rvc::kParamF0Method, static_cast<float>(method));
+                markSettingsDirty();
+                InvalidateRect(hwnd_, nullptr, FALSE);
+            }
             return;
+        }
         case ControlId::ToggleEngine:
             setEngineEnabled(!engineRequested_);
             return;
@@ -1385,15 +1746,13 @@ void AppWindow::onLButtonDown(const float x, const float y)
 void AppWindow::onLButtonDblClick(const float x, const float y)
 {
     if (auto* s = hitTestSlider(x, y)) {
+        if (y >= s->trackRect.top - 6.f)
+            return;
         if (draggingSlider_ != ControlId::None) {
             draggingSlider_ = ControlId::None;
             ReleaseCapture();
         }
-        // Restore the pre-click value so double-clicking to type never jumps the slider.
-        if (preClickSlider_ == s->id) {
-            setSliderValue(s->id, preClickValue_, !s->deferredWorkerCommit);
-            preClickSlider_ = ControlId::None;
-        }
+        preClickSlider_ = ControlId::None;
         openInlineEdit(*s);
     }
 }
@@ -1411,6 +1770,7 @@ void AppWindow::onLButtonUp()
 
 void AppWindow::onRButtonUp(const float x, const float y)
 {
+    closeInlineEdit(true);
     if (auto* s = hitTestSlider(x, y)) {
         setSliderValue(s->id, s->defaultVal, true);
         if (deferredWorkerDirty_)
@@ -1420,6 +1780,7 @@ void AppWindow::onRButtonUp(const float x, const float y)
 
 void AppWindow::onMouseWheel(const float x, const float y, const short delta)
 {
+    closeInlineEdit(true);
     if (auto* s = hitTestSlider(x, y)) {
         const double notches = static_cast<double>(delta) / WHEEL_DELTA;
         double fineStep = s->step;
@@ -1442,7 +1803,7 @@ void AppWindow::onCommand(const UINT cmdId)
 {
     switch (cmdId) {
     case TrayIcon::kMenuOpen:
-        if (IsWindowVisible(hwnd_))
+        if (IsWindowVisible(hwnd_) && !IsIconic(hwnd_))
             hideToTray();
         else
             showAndActivate();
@@ -1474,10 +1835,11 @@ void AppWindow::openInlineEdit(const SliderSpec& spec)
     closeInlineEdit(false);
     inlineEditControl_ = spec.id;
 
-    const int x = static_cast<int>(std::round(dipToPx(spec.cardRect.left + 26.f)));
-    const int y = static_cast<int>(std::round(dipToPx(spec.cardRect.top + 16.f)));
-    const int w = static_cast<int>(std::round(dipToPx(spec.cardRect.right - spec.cardRect.left - 52.f)));
-    const int h = static_cast<int>(std::round(dipToPx(22.f)));
+    const float boxW = 96.f;
+    const int x = static_cast<int>(std::round(dipToPx(spec.cardRect.right - boxW - 12.f)));
+    const int y = static_cast<int>(std::round(dipToPx(spec.cardRect.top + 8.f)));
+    const int w = static_cast<int>(std::round(dipToPx(boxW)));
+    const int h = static_cast<int>(std::round(dipToPx(28.f)));
 
     wchar_t initial[64] {};
     const double val = getSliderValue(spec.id);
@@ -1486,8 +1848,8 @@ void AppWindow::openInlineEdit(const SliderSpec& spec)
     else if (spec.decimals == 2) swprintf_s(initial, L"%.2f", val);
     else swprintf_s(initial, L"%.3f", val);
 
-    inlineEdit_ = CreateWindowExW(WS_EX_CLIENTEDGE, L"EDIT", initial,
-                                  WS_CHILD | WS_VISIBLE | ES_CENTER | ES_AUTOHSCROLL,
+    inlineEdit_ = CreateWindowExW(0, L"EDIT", initial,
+                                  WS_CHILD | WS_VISIBLE | WS_BORDER | ES_RIGHT | ES_AUTOHSCROLL,
                                   x, y, w, h, hwnd_, nullptr, instance_, nullptr);
     if (!inlineEdit_) {
         inlineEditControl_ = ControlId::None;
@@ -1495,7 +1857,7 @@ void AppWindow::openInlineEdit(const SliderSpec& spec)
     }
 
     if (inlineEditFont_) DeleteObject(inlineEditFont_);
-    inlineEditFont_ = CreateFontW(-static_cast<int>(std::round(dipToPx(13.f))), 0, 0, 0,
+    inlineEditFont_ = CreateFontW(-static_cast<int>(std::round(dipToPx(16.5f))), 0, 0, 0,
                                   FW_SEMIBOLD, FALSE, FALSE, FALSE, DEFAULT_CHARSET,
                                   OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, CLEARTYPE_QUALITY,
                                   DEFAULT_PITCH, L"Segoe UI");
@@ -1539,7 +1901,6 @@ void AppWindow::refreshDevices()
     inputDevices_ = WasapiEngine::enumerateInputDevices();
     outputDevices_ = WasapiEngine::enumerateOutputDevices();
 
-    // If first-run migration only had a device name hint (e.g. "CABLE Input"), bind its ID.
     auto bindHint = [](std::wstring& id, std::wstring& name, const std::vector<AudioDeviceInfo>& list) {
         if (!id.empty() || name.empty())
             return;
@@ -1594,32 +1955,6 @@ void AppWindow::showDeviceMenu(const bool isInput, const D2D1_RECT_F& anchor)
         }
         audio_.setDevices(settings_.inputDeviceId, settings_.inputDeviceName,
                           settings_.outputDeviceId, settings_.outputDeviceName);
-        markSettingsDirty();
-        InvalidateRect(hwnd_, nullptr, FALSE);
-    }
-}
-
-void AppWindow::showF0Menu(const D2D1_RECT_F& anchor)
-{
-    HMENU menu = CreatePopupMenu();
-    if (!menu)
-        return;
-    const wchar_t* names[3] = {L"RMVPE (Recommended)", L"FCPE (Fast)", L"PM (Ultra-Light)"};
-    for (int i = 0; i < 3; ++i) {
-        AppendMenuW(menu, MF_STRING | (settings_.f0Method == i ? MF_CHECKED : 0),
-                    static_cast<UINT>(i + 1), names[i]);
-    }
-    POINT pt {static_cast<LONG>(std::round(dipToPx(anchor.left))),
-              static_cast<LONG>(std::round(dipToPx(anchor.top)))};
-    ClientToScreen(hwnd_, &pt);
-
-    const UINT chosen = TrackPopupMenuEx(menu, TPM_RETURNCMD | TPM_LEFTALIGN | TPM_BOTTOMALIGN,
-                                         pt.x, pt.y, hwnd_, nullptr);
-    DestroyMenu(menu);
-
-    if (chosen >= 1 && chosen <= 3) {
-        settings_.f0Method = static_cast<int>(chosen - 1);
-        worker_.setParameter(rvc::kParamF0Method, static_cast<float>(settings_.f0Method));
         markSettingsDirty();
         InvalidateRect(hwnd_, nullptr, FALSE);
     }
@@ -1799,21 +2134,6 @@ void AppWindow::flushSettings(const bool force)
     } else {
         settingsSaveFailed_ = true;
         settingsSaveDue_ = std::chrono::steady_clock::now() + std::chrono::seconds(2);
-    }
-}
-
-void AppWindow::captureWindowPosition()
-{
-    if (!hwnd_)
-        return;
-    WINDOWPLACEMENT wp {sizeof(WINDOWPLACEMENT)};
-    if (GetWindowPlacement(hwnd_, &wp)) {
-        if (settings_.windowX != wp.rcNormalPosition.left
-            || settings_.windowY != wp.rcNormalPosition.top) {
-            settings_.windowX = wp.rcNormalPosition.left;
-            settings_.windowY = wp.rcNormalPosition.top;
-            settingsDirty_ = true;
-        }
     }
 }
 

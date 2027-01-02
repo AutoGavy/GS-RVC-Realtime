@@ -729,7 +729,10 @@ bool WasapiEngine::openStreams(ActiveStream& stream, std::wstring& errorOut)
     const bool loopback = inLower.find(L"cable output") != std::wstring::npos
         && outLower.find(L"cable input") != std::wstring::npos;
 
-    std::wstring summary = L"WASAPI " + std::to_wstring(stream.sampleRate / 1000) + L" kHz · "
+    const std::wstring srText = (stream.sampleRate % 1000 == 0)
+        ? std::to_wstring(stream.sampleRate / 1000)
+        : (std::to_wstring(stream.sampleRate / 1000) + L"." + std::to_wstring((stream.sampleRate % 1000) / 100));
+    std::wstring summary = L"WASAPI " + srText + L" kHz · "
         + std::to_wstring(stream.captureBufferFrames) + L"/" + std::to_wstring(stream.renderBufferFrames) + L"f";
     if (loopback)
         summary = L"Warning: CABLE Output -> CABLE Input feedback loop!";
@@ -874,6 +877,8 @@ void WasapiEngine::renderThreadMain(ActiveStream* const stream)
     float activeBlend = 0.0f;
     float lastDry = 0.0f;
     float lastWet = 0.0f;
+    float lastWetRendered = 0.0f;
+    bool dryPrimed = false;
 
     HANDLE waitHandles[2] = {stream->stopEvent, stream->renderEvent};
 
@@ -919,7 +924,16 @@ void WasapiEngine::renderThreadMain(ActiveStream* const stream)
             const UINT32 n = std::min<UINT32>(availableFrames - offset, static_cast<UINT32>(outMono.size()));
 
             trimPassthroughRing(passthroughRing_, n, targetJitter, maxJitter);
-            const std::size_t dryRead = passthroughRing_.pop(dry.data(), n);
+            std::size_t dryRead = 0;
+            if (!dryPrimed) {
+                if (passthroughRing_.readable() >= targetJitter)
+                    dryPrimed = true;
+            }
+            if (dryPrimed) {
+                dryRead = passthroughRing_.pop(dry.data(), n);
+                if (dryRead < n)
+                    dryPrimed = false; // Re-prime jitter buffer cleanly after an underrun
+            }
             if (dryRead < n) {
                 const float tailStart = dryRead > 0 ? dry[dryRead - 1] : lastDry;
                 for (std::size_t i = dryRead; i < n; ++i) {
@@ -933,16 +947,17 @@ void WasapiEngine::renderThreadMain(ActiveStream* const stream)
                 for (UINT32 i = 0; i < n; ++i) {
                     dryDelay[(dryWritePos + i) % maxDelay] = dry[i];
                     const float offSample = passthroughOff ? dry[i] : 0.0f;
-                    // Smooth 32-sample decay from lastWet on engine-off transitions to prevent clicks.
-                    const float tail = (i < 32 && lastWet != 0.0f)
-                        ? lastWet * (1.0f - static_cast<float>(i + 1) / 32.0f) * activeBlend
+                    // Smooth 32-sample decay from the exact last rendered wet amplitude to prevent clicks.
+                    const float fade = (i < 32 && lastWetRendered != 0.0f)
+                        ? (1.0f - static_cast<float>(i + 1) / 32.0f)
                         : 0.0f;
                     activeBlend = std::max(0.0f, activeBlend - 1.0f / 1024.0f);
-                    const float s = softLimit(offSample + tail);
+                    const float s = softLimit(offSample * (1.0f - fade) + lastWetRendered * fade);
                     outMono[i] = s;
                     peak = std::max(peak, std::abs(s));
                 }
                 lastWet = 0.0f;
+                lastWetRendered = 0.0f;
             } else {
                 const std::size_t wetRead = worker_.popOutput(wet.data(), n);
                 if (wetRead < n) {
@@ -962,10 +977,12 @@ void WasapiEngine::renderThreadMain(ActiveStream* const stream)
                     const float processed = dryAligned * (1.0f - mix) + wetScaled * mix;
                     const float offSample = passthroughOff ? dry[i] : 0.0f;
                     activeBlend = std::min(1.0f, activeBlend + 1.0f / 2048.0f);
-                    const float s = softLimit(offSample * (1.0f - activeBlend) + processed * activeBlend);
+                    const float blended = offSample * (1.0f - activeBlend) + processed * activeBlend;
+                    const float s = softLimit(blended);
                     outMono[i] = s;
                     peak = std::max(peak, std::abs(s));
                 }
+                lastWetRendered = outMono[n - 1];
             }
             dryWritePos = (dryWritePos + n) % maxDelay;
 

@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import ctypes
 import json
+import math
 import mmap
 import os
 import struct
@@ -45,10 +46,13 @@ def read_value(shared: mmap.mmap, offset: int, fmt: str):
 
 
 def write_status(shared: mmap.mmap, state: int, message: str) -> None:
-    write_value(shared, 8, "i", state)
+    # Write status text BEFORE publishing the state integer so C++ never reads
+    # a half-written or empty error/ready message.
     encoded = message.encode("utf-8", errors="replace")[: STATUS_TEXT_BYTES - 1]
     shared[STATUS_TEXT_OFFSET : STATUS_TEXT_OFFSET + STATUS_TEXT_BYTES] = b"\0" * STATUS_TEXT_BYTES
     shared[STATUS_TEXT_OFFSET : STATUS_TEXT_OFFSET + len(encoded)] = encoded
+    shared.flush()
+    write_value(shared, 8, "i", state)
     shared.flush()
 
 
@@ -113,15 +117,19 @@ class RVCStreamEngine:
         self.crossfade_ms = float(cfg["crossfade_ms"])
         self.extra_ms = float(cfg["extra_ms"])
         self.zc = max(1, self.sample_rate // 100)
-        self.block_frame = int(round(self.block_ms / 1000 * self.sample_rate / self.zc) * self.zc)
+        # Match C++ std::round() (half-away-from-zero) instead of Python banker's round(),
+        # which diverges on .5 multiples (e.g. 125 ms / 205 ms) and causes block mismatch.
+        round_half_up = lambda v: int(math.floor(v + 0.5))
+        self.block_frame = round_half_up(self.block_ms / 1000.0 * self.sample_rate / self.zc) * self.zc
+        self.block_frame = max(self.zc, min(MAX_FRAMES, self.block_frame))
         self.block_frame_16k = 160 * self.block_frame // self.zc
-        self.crossfade_frame = int(round(self.crossfade_ms / 1000 * self.sample_rate / self.zc) * self.zc)
+        self.crossfade_frame = max(self.zc, round_half_up(self.crossfade_ms / 1000.0 * self.sample_rate / self.zc) * self.zc)
         # Match the source realtime GUI: SOLA overlap is capped at 40 ms and
         # remains independent of the audio callback block length.
         self.sola_buffer_frame = min(self.crossfade_frame, 4 * self.zc)
         self.effective_crossfade_ms = 1000.0 * self.sola_buffer_frame / self.sample_rate
         self.sola_search_frame = self.zc
-        self.extra_frame = int(round(self.extra_ms / 1000 * self.sample_rate / self.zc) * self.zc)
+        self.extra_frame = max(self.zc, round_half_up(self.extra_ms / 1000.0 * self.sample_rate / self.zc) * self.zc)
 
         self.config = Config()
         self.rvc = rtrvc.RVC(

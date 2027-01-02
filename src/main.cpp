@@ -44,8 +44,13 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int)
 
     HANDLE singleInstance = CreateMutexW(nullptr, FALSE, L"Local\\GSRVCRealtime_SingleInstance");
     if (singleInstance != nullptr && GetLastError() == ERROR_ALREADY_EXISTS) {
-        if (HWND existing = FindWindowW(gs::AppWindow::kWindowClassName, nullptr))
+        if (HWND existing = FindWindowW(gs::AppWindow::kWindowClassName, nullptr)) {
+            DWORD existingPid = 0;
+            GetWindowThreadProcessId(existing, &existingPid);
+            if (existingPid != 0)
+                AllowSetForegroundWindow(existingPid);
             PostMessageW(existing, gs::AppWindow::kMsgActivateExisting, 0, 0);
+        }
         CloseHandle(singleInstance);
         return 0;
     }

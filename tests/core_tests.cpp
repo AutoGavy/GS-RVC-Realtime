@@ -52,6 +52,13 @@ void testRingAndRealtimePolicy()
     CHECK(ring.readable() == 16);
     CHECK(ring.pop(out.data(), 16) == 16);
     CHECK(std::abs(out[0] - 0.75f) < 1e-6f);
+
+    // Synthetic startup silence (timestamp 0.0) must never be expired by latency-budget cutoff.
+    CHECK(ring.pushZeros(24, 0.0) == 24);
+    CHECK(ring.discardExpired(999999.0) == 0);
+    CHECK(ring.readable() == 24);
+    CHECK(ring.oldestTimestamp() == 0.0);
+    CHECK(ring.discard(24) == 24);
 }
 
 void testAudioHelpersAndEnumeration()
@@ -113,7 +120,7 @@ void testSettingsRoundTrip()
     gs::AppSettings written;
     written.rvcRoot = "C:\\RVC\\package";
     written.pythonPath = "C:\\RVC\\package\\runtime\\python.exe";
-    written.modelPath = "C:\\RVC\\models\\voice.pth";
+    written.modelPath = "C:\\RVC\\models\\\xE5\x88\x9D\xE9\x9F\xB3\xE3\x83\x9F\xE3\x82\xAF_\xE6\xB5\x8B\xE8\xAF\x95_caf\xC3\xA9.pth";
     written.indexPath = "C:\\RVC\\models\\voice.index";
     written.inputDeviceId = L"{0.0.1.00000000}.{11111111-2222-3333-4444-555555555555}";
     written.inputDeviceName = L"麦克风 (USB Condenser Microphone)";
